@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T06:04:18.166Z",
+  "generatedAt": "2026-12-06T08:04:19.631Z",
   "timezone": "Asia/Seoul",
   "fetchMode": "incremental",
   "fetchDays": 3,
@@ -11,8 +11,8 @@
   "archiveMonthCount": 5,
   "rangeBegin": "202611070000",
   "rangeEnd": "202612062359",
-  "totalCount": 669,
-  "rawCount": 127,
+  "totalCount": 670,
+  "rawCount": 129,
   "successCalls": 162,
   "failedCalls": 0,
   "requestDelayMs": 1000,
@@ -31,7 +31,7 @@
     "note": "Triggered by an external scheduler via workflow_dispatch; GitHub cron is a backup that can start hours late."
   },
   "serviceStats": {
-    "공고": 74,
+    "공고": 75,
     "사전규격": 561,
     "발주계획": 34
   },
@@ -43,11 +43,82 @@
     "전광판 외 간접 사업/문화시설": 102,
     "전광판 외 간접 사업/건립": 215,
     "전광판 외 간접 사업/리모델링": 59,
-    "전광판 외 간접 사업/체육시설": 137
+    "전광판 외 간접 사업/체육시설": 138
   },
   "errors": [],
   "warnings": [],
   "bids": [
+    {
+      "bidId": "BID-R26BK01875283-001",
+      "bidNtceNo": "R26BK01875283",
+      "bidNtceOrd": "001",
+      "bidNtceNm": "［가상입찰］덕산초등학교 인조잔디 운동장 설치공사 관급자재(인조잔디) 구입",
+      "ntceInsttNm": "경상남도교육청 경상남도창원교육지원청 덕산초등학교",
+      "dminsttNm": "경상남도교육청 경상남도창원교육지원청 덕산초등학교",
+      "assignBudgetAmt": 322396500,
+      "bidNtceRegistDt": "2026-12-06 15:30",
+      "bidClseDt": "2026-12-11 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "운동장",
+      "region": "경상",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01875283&bidPbancOrd=001",
+      "contractMethod": "지명경쟁",
+      "contractMethods": [
+        "지명경쟁"
+      ],
+      "contractMethodRaw": "지명경쟁",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01875283&bidPbancOrd=001&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01875283&bidPbancOrd=001&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01875283&bidPbancOrd=001"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01875283&bidPbancOrd=001",
+        "contractMethodRaw": "지명경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "제한적최저가(낙찰하한율)-제한적최저가(낙찰하한율)",
+        "contractType": "지명경쟁",
+        "noticeKind": "변경공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-07 10:00",
+        "bidClseDt": "2026-12-11 10:00",
+        "openDt": "2026-12-11 11:00",
+        "registerDeadline": "2026-12-10 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "서수미",
+        "officerTel": "055-552-4013",
+        "officerEmail": "deocsancho@korea.kr",
+        "referenceNo": "덕산초등학교 공고 제2026-52호",
+        "linkedBidNoList": "",
+        "productName": "인조잔디",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "운동장"
+      ]
+    },
     {
       "bidId": "BF-R26BD00312389",
       "bidNtceNo": "BF-R26BD00312389",
