@@ -5,7 +5,7 @@
 // - 나라장터 발주계획현황서비스 1.0
 //
 // 수집 대상: 입찰공고 + 사전규격 + 발주계획
-// 매 실행 시 최근 30일치 데이터를 15일 단위로 나누어 수집해 data/bids.json에 덮어쓴다.
+// 매 실행 시 최근 30일치 데이터를 수집한다. 입찰공고는 최대 7일, 다른 서비스는 최대 15일씩 조회한다.
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -132,6 +132,7 @@ const FULL_REFRESH_INTERVAL_HOURS = 20;
 const FETCH_MODE = String(process.env.NARA_FETCH_MODE || 'auto').toLowerCase();
 const PLAN_LOOKAHEAD_MONTHS = 6;
 const CHUNK_DAYS = 15;
+const BID_CHUNK_DAYS = 7;
 const HISTORY_RETENTION_MONTHS = 12;
 const NUM_OF_ROWS = 100;
 const REQUEST_DELAY_MS = 1000;
@@ -1003,7 +1004,7 @@ function chooseFetchMode(previous, now) {
     if (FETCH_MODE === 'full' || FETCH_MODE === 'incremental') {
         return FETCH_MODE === 'incremental' && !previous ? 'full' : FETCH_MODE;
     }
-    const lastFull = Date.parse(previous?.lastFullRefreshAt || '');
+    const lastFull = Date.parse(previous?.lastCompleteBidRefreshAt || '');
     if (!previous || Number.isNaN(lastFull)) return 'full';
     return now.getTime() - lastFull >= FULL_REFRESH_INTERVAL_HOURS * 3600000 ? 'full' : 'incremental';
 }
@@ -1083,12 +1084,14 @@ async function main() {
     const planLookahead = { enabled: true, endYm: formatYm(addMonths(now, PLAN_LOOKAHEAD_MONTHS)) };
 
     const dateRanges = makeDateRanges(fetchStart, now, CHUNK_DAYS);
+    const bidDateRanges = makeDateRanges(fetchStart, now, BID_CHUNK_DAYS);
 
     console.log(`[INFO] 수집 모드: ${fetchMode} (${fetchDays}일, 요청값 ${FETCH_MODE})`);
     console.log(`[INFO] 수집 범위: ${formatG2BDate(fetchStart)}0000 ~ ${formatG2BDate(now)}2359 / 데이터셋 ${formatG2BDate(past)} 이후`);
     console.log(`[INFO] 발주계획 발주월 선행 조회: ~${planLookahead.endYm}`);
-    console.log(`[INFO] 날짜 분할: ${dateRanges.length}개 구간 / ${CHUNK_DAYS}일 단위`);
-    console.log(`[INFO] 검색어 ${SEARCH_TERMS.length}개 × 데이터소스 ${DATA_SOURCES.length}개 × 날짜구간 ${dateRanges.length}개 = ${SEARCH_TERMS.length * DATA_SOURCES.length * dateRanges.length}개 기본 호출`);
+    console.log(`[INFO] 날짜 분할: 공고 ${bidDateRanges.length}개 (${BID_CHUNK_DAYS}일), 기타 ${dateRanges.length}개 (${CHUNK_DAYS}일)`);
+    const baseCalls = DATA_SOURCES.reduce((sum, source) => sum + (source.keyType === "BID" ? bidDateRanges.length : dateRanges.length), 0) * SEARCH_TERMS.length;
+    console.log(`[INFO] 기본 호출: ${baseCalls}개`);
     console.log(`[INFO] 최대 페이지: 검색어/데이터소스/날짜구간당 ${MAX_PAGES_PER_QUERY}페이지`);
     console.log(`[INFO] 요청 간격: ${REQUEST_DELAY_MS}ms, 타임아웃: ${REQUEST_TIMEOUT_MS}ms, 재시도: ${RETRY_COUNT}회`);
     console.log(`[INFO] 활성 데이터소스: ${DATA_SOURCES.map(s => `${s.serviceType}/${s.businessType}`).join(', ')}`);
@@ -1100,11 +1103,11 @@ async function main() {
     let successCount = 0;
     let attemptedCount = 0;
     let consecutiveConnectivityFailures = 0;
+    let bidTruncated = false;
 
-    for (const dateRange of dateRanges) {
-        console.log(`[INFO] 구간 처리: ${dateRange.bgn} ~ ${dateRange.end}`);
-
-        for (const source of DATA_SOURCES) {
+    for (const source of DATA_SOURCES) {
+        for (const dateRange of source.keyType === "BID" ? bidDateRanges : dateRanges) {
+            console.log(`[INFO] ${source.serviceType}/${source.businessType}: ${dateRange.bgn} ~ ${dateRange.end}`);
             if (!API_KEYS[source.keyType]) {
                 const msg = `${source.keyType} 인증키 없음`;
                 errors.push(`[${source.serviceType}/${source.businessType}] ${msg}`);
@@ -1130,6 +1133,7 @@ async function main() {
                     }
 
                     if (result.truncated) {
+                        if (source.keyType === 'BID') bidTruncated = true;
                         warnings.push(`[${source.serviceType}/${source.businessType}/${term}/${dateRange.bgn}-${dateRange.end}] ${result.totalCount}건 중 ${MAX_PAGES_PER_QUERY * NUM_OF_ROWS}건만 수집`);
                     }
 
@@ -1186,14 +1190,30 @@ async function main() {
         process.exit(1);
     }
 
-    // 증분 수집은 이전 데이터 전체에, 전체 재수집은 아직 유효한 발주계획에만 새 결과를 덮어 합친다.
     const windowStart = formatIsoDate(past);
+    const windowEnd = formatIsoDate(now);
+    const inWindow = (bid) => {
+        const date = String(bid.bidNtceRegistDt || '').slice(0, 10);
+        return date >= windowStart && date <= windowEnd;
+    };
+    const isBid = (bid) => (bid.serviceType || '공고') === '공고';
+    const freshBidCount = collapseRecords(allBids.filter((bid) => isBid(bid) && inWindow(bid))).length;
+    if (fetchMode === 'full' && freshBidCount === 0) {
+        throw new Error('전체 갱신 입찰공고가 0건입니다. 기존 data/bids.json과 월별 보관 파일을 유지합니다.');
+    }
+    const bidErrors = errors.some((error) => error.startsWith('[공고/'));
+    const completeBidRefresh = fetchMode === 'full' && !bidErrors && !bidTruncated;
+    if (fetchMode === 'full' && !completeBidRefresh) {
+        warnings.unshift('입찰공고 일부 조회가 실패하거나 잘렸습니다. 기존 공고를 유지하며 전체 갱신 완료로 기록하지 않습니다.');
+    }
+
+    // 전체 갱신에서도 기존 공고를 30일 범위 안에서 유지하고 최신 조회 결과를 우선 병합한다.
     const carried = (previous?.bids || [])
-        .filter((bid) => fetchMode === 'incremental' || isUpcomingPlan(bid, currentYm))
-        .map(normalizeStoredRecord);
+        .map(normalizeStoredRecord)
+        .filter((bid) => fetchMode === 'incremental' || isBid(bid) || isUpcomingPlan(bid, currentYm));
     const unique = sortByRegistration(
         collapseRecords([...carried, ...allBids])
-            .filter((bid) => String(bid.bidNtceRegistDt || '').slice(0, 10) >= windowStart || isUpcomingPlan(bid, currentYm))
+            .filter((bid) => inWindow(bid) || isUpcomingPlan(bid, currentYm))
     );
     console.log(`[INFO] 이전 데이터 이월: ${carried.length}건 → 최종 ${unique.length}건`);
 
@@ -1227,6 +1247,8 @@ async function main() {
         fetchMode,
         fetchDays,
         lastFullRefreshAt: fetchMode === 'full' ? generatedAt : previous?.lastFullRefreshAt || '',
+        lastCompleteBidRefreshAt: completeBidRefresh ? generatedAt : previous?.lastCompleteBidRefreshAt || '',
+        bidChunkDays: BID_CHUNK_DAYS,
         planLookaheadEndYm: planLookahead.enabled ? planLookahead.endYm : '',
         rangeDays: DAYS_TO_FETCH,
         chunkDays: CHUNK_DAYS,
