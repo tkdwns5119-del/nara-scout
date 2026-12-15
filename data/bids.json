@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-14T22:22:07.788Z",
+  "generatedAt": "2026-12-15T00:07:28.943Z",
   "timezone": "Asia/Seoul",
-  "fetchMode": "full",
-  "fetchDays": 30,
+  "fetchMode": "incremental",
+  "fetchDays": 3,
   "lastFullRefreshAt": "2026-12-14T22:22:07.788Z",
   "lastCompleteBidRefreshAt": "2026-12-14T22:22:07.788Z",
   "bidChunkDays": 7,
@@ -13,9 +13,9 @@
   "archiveMonthCount": 5,
   "rangeBegin": "202611160000",
   "rangeEnd": "202612152359",
-  "totalCount": 2064,
-  "rawCount": 2475,
-  "successCalls": 486,
+  "totalCount": 2068,
+  "rawCount": 136,
+  "successCalls": 162,
   "failedCalls": 0,
   "requestDelayMs": 1000,
   "maxPagesPerQuery": 5,
@@ -33,23 +33,319 @@
     "note": "Triggered by an external scheduler via workflow_dispatch; GitHub cron is a backup that can start hours late."
   },
   "serviceStats": {
-    "공고": 1456,
-    "사전규격": 574,
+    "공고": 1457,
+    "사전규격": 577,
     "발주계획": 34
   },
   "categoryStats": {
     "디스플레이/사이니지 계열": 165,
     "미디어/파사드 계열": 169,
-    "ITS/VMS 계열": 60,
+    "ITS/VMS 계열": 61,
     "버스정보(BIT/BIS) 계열": 60,
-    "전광판 외 간접 사업/문화시설": 316,
-    "전광판 외 간접 사업/건립": 685,
+    "전광판 외 간접 사업/문화시설": 317,
+    "전광판 외 간접 사업/건립": 686,
     "전광판 외 간접 사업/리모델링": 212,
-    "전광판 외 간접 사업/체육시설": 397
+    "전광판 외 간접 사업/체육시설": 398
   },
   "errors": [],
   "warnings": [],
   "bids": [
+    {
+      "bidId": "BF-R26BD00316067",
+      "bidNtceNo": "BF-R26BD00316067",
+      "bidNtceOrd": "",
+      "bidNtceNm": "화양동락원건립사업실시설계제안공모",
+      "ntceInsttNm": "경상북도 청도군",
+      "dminsttNm": "경상북도 청도군",
+      "assignBudgetAmt": 356000000,
+      "bidNtceRegistDt": "2026-12-15 09:05",
+      "bidClseDt": "2026-12-18 23:59",
+      "searchKeyword": "건립",
+      "region": "경상",
+      "g2bUrl": "https://www.g2b.go.kr/search.do?category=TGONG&kwd=R26BD00316067",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00316067&fileType=BFDTL&fileSeq=1"
+        },
+        {
+          "label": "규격문서 2",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00316067&fileType=BFDTL&fileSeq=2"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "용역",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2026-12-18 23:59",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "김창묵",
+        "officerTel": "",
+        "officerEmail": "",
+        "referenceNo": "미래혁신도시과-134129",
+        "linkedBidNoList": "",
+        "productName": "화양동락원건립사업실시설계제안공모",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "기술용역"
+      },
+      "refNo": "미래혁신도시과-134129",
+      "linkedBidNtceNoList": "",
+      "matchedKeywords": [
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BF-R26BD00316066",
+      "bidNtceNo": "BF-R26BD00316066",
+      "bidNtceOrd": "",
+      "bidNtceNm": "당진시 지능형 교통체계(ITS) 유지관리 용역",
+      "ntceInsttNm": "충청남도 당진시",
+      "dminsttNm": "충청남도 당진시",
+      "assignBudgetAmt": 572240000,
+      "bidNtceRegistDt": "2026-12-15 09:04",
+      "bidClseDt": "2026-12-18 23:59",
+      "searchKeyword": "ITS",
+      "region": "충청",
+      "g2bUrl": "https://www.g2b.go.kr/search.do?category=TGONG&kwd=R26BD00316066",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00316066&fileType=BFDTL&fileSeq=1"
+        },
+        {
+          "label": "규격문서 2",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00316066&fileType=BFDTL&fileSeq=2"
+        },
+        {
+          "label": "규격문서 3",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00316066&fileType=BFDTL&fileSeq=3"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "용역",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2026-12-18 23:59",
+        "deliveryLimitDt": "2028-12-31 00:00",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "조준희",
+        "officerTel": "041-350-3413",
+        "officerEmail": "",
+        "referenceNo": "교통과-134053",
+        "linkedBidNoList": "",
+        "productName": "당진시 지능형 교통체계(ITS) 유지관리 용역",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "일반용역"
+      },
+      "refNo": "교통과-134053",
+      "linkedBidNtceNoList": "",
+      "matchedKeywords": [
+        "ITS"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01904158-000",
+      "bidNtceNo": "R26BK01904158",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "신천청소년복합센터 건립공사 건축설계 공모",
+      "ntceInsttNm": "경기도 시흥시",
+      "dminsttNm": "경기도 시흥시",
+      "assignBudgetAmt": 582810000,
+      "bidNtceRegistDt": "2026-12-15 08:51",
+      "bidClseDt": "2027-03-15 17:00",
+      "deadlineBasis": "개찰",
+      "searchKeyword": "복합센터",
+      "region": "경기",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01904158&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01904158&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01904158&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01904158&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01904158&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 5",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01904158&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 6",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01904158&bidPbancOrd=000&fileType=&fileSeq=6&prcmBsneSeCd=05"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01904158&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01904158&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "직찰",
+        "awardMethod": "설계공모-일반설계공모",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "2027-03-15 17:00",
+        "registerDeadline": "",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "한승진",
+        "officerTel": "031-310-2328",
+        "officerEmail": "",
+        "referenceNo": "시흥시공고 제2026-3393호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "복합센터",
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BF-R26BD00316055",
+      "bidNtceNo": "BF-R26BD00316055",
+      "bidNtceOrd": "",
+      "bidNtceNm": "2027년 오션사이드수영장 환경정비 용역",
+      "ntceInsttNm": "거제해양관광개발공사",
+      "dminsttNm": "거제해양관광개발공사",
+      "assignBudgetAmt": 128442000,
+      "bidNtceRegistDt": "2026-12-15 08:19",
+      "bidClseDt": "2026-12-20 23:59",
+      "searchKeyword": "수영장",
+      "region": "전국",
+      "g2bUrl": "https://www.g2b.go.kr/search.do?category=TGONG&kwd=R26BD00316055",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00316055&fileType=BFDTL&fileSeq=1"
+        },
+        {
+          "label": "규격문서 2",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00316055&fileType=BFDTL&fileSeq=2"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "용역",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2026-12-20 23:59",
+        "deliveryLimitDt": "2027-12-31 00:00",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "배재일",
+        "officerTel": "055-639-8106",
+        "officerEmail": "",
+        "referenceNo": "레져사업부-5714",
+        "linkedBidNoList": "",
+        "productName": "2027년 오션사이드수영장 환경정비 용역",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "일반용역"
+      },
+      "refNo": "레져사업부-5714",
+      "linkedBidNtceNoList": "",
+      "matchedKeywords": [
+        "수영장"
+      ]
+    },
     {
       "bidId": "BF-R26BD00316032",
       "bidNtceNo": "BF-R26BD00316032",
