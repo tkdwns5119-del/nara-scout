@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-16T22:17:17.532Z",
+  "generatedAt": "2026-12-17T00:10:11.726Z",
   "timezone": "Asia/Seoul",
-  "fetchMode": "full",
-  "fetchDays": 30,
+  "fetchMode": "incremental",
+  "fetchDays": 3,
   "lastFullRefreshAt": "2026-12-16T22:17:17.532Z",
   "lastCompleteBidRefreshAt": "2026-12-16T22:17:17.532Z",
   "bidChunkDays": 7,
@@ -13,9 +13,9 @@
   "archiveMonthCount": 5,
   "rangeBegin": "202611180000",
   "rangeEnd": "202612172359",
-  "totalCount": 2050,
-  "rawCount": 2467,
-  "successCalls": 486,
+  "totalCount": 2053,
+  "rawCount": 249,
+  "successCalls": 162,
   "failedCalls": 0,
   "requestDelayMs": 1000,
   "maxPagesPerQuery": 5,
@@ -33,23 +33,247 @@
     "note": "Triggered by an external scheduler via workflow_dispatch; GitHub cron is a backup that can start hours late."
   },
   "serviceStats": {
-    "공고": 1471,
-    "사전규격": 545,
+    "공고": 1473,
+    "사전규격": 546,
     "발주계획": 34
   },
   "categoryStats": {
     "디스플레이/사이니지 계열": 165,
     "미디어/파사드 계열": 160,
     "ITS/VMS 계열": 58,
-    "버스정보(BIT/BIS) 계열": 56,
-    "전광판 외 간접 사업/문화시설": 327,
-    "전광판 외 간접 사업/건립": 667,
+    "버스정보(BIT/BIS) 계열": 57,
+    "전광판 외 간접 사업/문화시설": 328,
+    "전광판 외 간접 사업/건립": 668,
     "전광판 외 간접 사업/리모델링": 216,
     "전광판 외 간접 사업/체육시설": 401
   },
   "errors": [],
   "warnings": [],
   "bids": [
+    {
+      "bidId": "BID-R26BK01909017-000",
+      "bidNtceNo": "R26BK01909017",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "용산서 지역관서(용중, 한남, 원효) 신축공사 설계용역",
+      "ntceInsttNm": "경찰청 서울특별시경찰청",
+      "dminsttNm": "경찰청 서울특별시경찰청",
+      "assignBudgetAmt": 63000000,
+      "bidNtceRegistDt": "2026-12-17 08:50",
+      "bidClseDt": "2026-12-23 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "신축",
+      "region": "서울",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909017&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01909017&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01909017&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01909017&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01909017&bidPbancOrd=000&fileType=&fileSeq=6&prcmBsneSeCd=05"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909017&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909017&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-18 10:00",
+        "bidClseDt": "2026-12-23 10:00",
+        "openDt": "2026-12-23 11:00",
+        "registerDeadline": "2026-12-22 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "박승화",
+        "officerTel": "02-700-2524",
+        "officerEmail": "",
+        "referenceNo": "2026-00",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "신축"
+      ]
+    },
+    {
+      "bidId": "BF-R26BD00317033",
+      "bidNtceNo": "BF-R26BD00317033",
+      "bidNtceOrd": "",
+      "bidNtceNm": "곡성 정해박해 평화순례길 다목적복합센터 외부14처 조형물 제작 구입(긴급)",
+      "ntceInsttNm": "전남광주통합특별시 곡성군",
+      "dminsttNm": "전남광주통합특별시 곡성군",
+      "assignBudgetAmt": 152911000,
+      "bidNtceRegistDt": "2026-12-17 08:49",
+      "bidClseDt": "2026-12-20 23:59",
+      "searchKeyword": "복합센터",
+      "region": "광주",
+      "g2bUrl": "https://www.g2b.go.kr/search.do?category=TGONG&kwd=R26BD00317033",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00317033&fileType=BFDTL&fileSeq=1"
+        },
+        {
+          "label": "규격문서 2",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00317033&fileType=BFDTL&fileSeq=2"
+        },
+        {
+          "label": "규격문서 3",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00317033&fileType=BFDTL&fileSeq=3"
+        },
+        {
+          "label": "규격문서 4",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00317033&fileType=BFDTL&fileSeq=4"
+        },
+        {
+          "label": "규격문서 5",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00317033&fileType=BFDTL&fileSeq=5"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "물품",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2026-12-20 23:59",
+        "deliveryLimitDt": "2027-03-31 00:00",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "노상영",
+        "officerTel": "061-360-2813",
+        "officerEmail": "",
+        "referenceNo": "곡성군공고 제2026-1332호",
+        "linkedBidNoList": "",
+        "productName": "곡성 정해박해 평화순례길 다목적복합센터 외부14처 조형물 제작 구입(긴급)",
+        "productDetails": "[1^6012100201^조형물]",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "물품"
+      },
+      "refNo": "곡성군공고 제2026-1332호",
+      "linkedBidNtceNoList": "",
+      "matchedKeywords": [
+        "복합센터"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01899975-000",
+      "bidNtceNo": "R26BK01899975",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "2027년 아산시 버스정보시스템(BIS) 유지관리 용역",
+      "ntceInsttNm": "조달청",
+      "dminsttNm": "충청남도 아산시",
+      "assignBudgetAmt": 328794100,
+      "bidNtceRegistDt": "2026-12-17 08:34",
+      "bidClseDt": "2026-12-17 11:00",
+      "deadlineBasis": "",
+      "searchKeyword": "BIS",
+      "region": "충청",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01899975&bidPbancOrd=000",
+      "contractMethod": "수의계약 / 일반경쟁",
+      "contractMethods": [
+        "수의계약",
+        "일반경쟁"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01899975&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01899975&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자시담",
+        "awardMethod": "수의시담-일반경쟁->수의",
+        "contractType": "수의계약",
+        "noticeKind": "재공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-17 10:00",
+        "bidClseDt": "2026-12-17 11:00",
+        "openDt": "2026-12-17 11:01",
+        "registerDeadline": "2026-12-17 10:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "이유림",
+        "officerTel": "070-4056-6122",
+        "officerEmail": "",
+        "referenceNo": "",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "BIS",
+        "버스정보"
+      ]
+    },
     {
       "bidId": "BID-R26BK01910439-000",
       "bidNtceNo": "R26BK01910439",
