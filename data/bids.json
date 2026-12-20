@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-20T08:04:21.392Z",
+  "generatedAt": "2026-12-20T22:11:59.420Z",
   "timezone": "Asia/Seoul",
-  "fetchMode": "incremental",
-  "fetchDays": 3,
-  "lastFullRefreshAt": "2026-12-19T22:12:07.616Z",
-  "lastCompleteBidRefreshAt": "2026-12-19T22:12:07.616Z",
+  "fetchMode": "full",
+  "fetchDays": 30,
+  "lastFullRefreshAt": "2026-12-20T22:11:59.420Z",
+  "lastCompleteBidRefreshAt": "2026-12-20T22:11:59.420Z",
   "bidChunkDays": 7,
   "planLookaheadEndYm": "202706",
   "rangeDays": 30,
   "chunkDays": 15,
   "historyRetentionMonths": 12,
   "archiveMonthCount": 5,
-  "rangeBegin": "202611210000",
-  "rangeEnd": "202612202359",
-  "totalCount": 1981,
-  "rawCount": 77,
-  "successCalls": 162,
+  "rangeBegin": "202611220000",
+  "rangeEnd": "202612212359",
+  "totalCount": 1982,
+  "rawCount": 2400,
+  "successCalls": 486,
   "failedCalls": 0,
   "requestDelayMs": 1000,
   "maxPagesPerQuery": 5,
@@ -33,23 +33,155 @@
     "note": "Triggered by an external scheduler via workflow_dispatch; GitHub cron is a backup that can start hours late."
   },
   "serviceStats": {
-    "공고": 1430,
-    "사전규격": 517,
+    "공고": 1429,
+    "사전규격": 519,
     "발주계획": 34
   },
   "categoryStats": {
     "디스플레이/사이니지 계열": 161,
-    "미디어/파사드 계열": 154,
-    "ITS/VMS 계열": 48,
+    "미디어/파사드 계열": 155,
+    "ITS/VMS 계열": 49,
     "버스정보(BIT/BIS) 계열": 50,
     "전광판 외 간접 사업/문화시설": 324,
     "전광판 외 간접 사업/건립": 629,
     "전광판 외 간접 사업/리모델링": 223,
-    "전광판 외 간접 사업/체육시설": 392
+    "전광판 외 간접 사업/체육시설": 391
   },
   "errors": [],
   "warnings": [],
   "bids": [
+    {
+      "bidId": "BF-R26BD00318030",
+      "bidNtceNo": "BF-R26BD00318030",
+      "bidNtceOrd": "",
+      "bidNtceNm": "2027년 김제시 지능형교통시스템(ITS) 유지보수 용역",
+      "ntceInsttNm": "전북특별자치도 김제시",
+      "dminsttNm": "전북특별자치도 김제시",
+      "assignBudgetAmt": 330000000,
+      "bidNtceRegistDt": "2026-12-21 06:56",
+      "bidClseDt": "2026-12-24 18:00",
+      "searchKeyword": "ITS",
+      "region": "전라",
+      "g2bUrl": "https://www.g2b.go.kr/search.do?category=TGONG&kwd=R26BD00318030",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318030&fileType=BFDTL&fileSeq=1"
+        },
+        {
+          "label": "규격문서 2",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318030&fileType=BFDTL&fileSeq=2"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "용역",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2026-12-24 18:00",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "오윤미",
+        "officerTel": "",
+        "officerEmail": "",
+        "referenceNo": "김제시 공고 제2026-641호",
+        "linkedBidNoList": "",
+        "productName": "2027년 김제시 지능형교통시스템(ITS) 유지보수 용역",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "기술용역"
+      },
+      "refNo": "김제시 공고 제2026-641호",
+      "linkedBidNtceNoList": "",
+      "matchedKeywords": [
+        "ITS"
+      ]
+    },
+    {
+      "bidId": "BF-R26BD00318029",
+      "bidNtceNo": "BF-R26BD00318029",
+      "bidNtceOrd": "",
+      "bidNtceNm": "멀티미디어학과 컴퓨터 및 모니터 구매",
+      "ntceInsttNm": "인제대학교",
+      "dminsttNm": "인제대학교",
+      "assignBudgetAmt": 145965000,
+      "bidNtceRegistDt": "2026-12-21 03:26",
+      "bidClseDt": "2026-12-26 23:59",
+      "searchKeyword": "미디어",
+      "region": "전국",
+      "g2bUrl": "https://www.g2b.go.kr/search.do?category=TGONG&kwd=R26BD00318029",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318029&fileType=BFDTL&fileSeq=1"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "물품",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2026-12-26 23:59",
+        "deliveryLimitDt": "2027-02-12 00:00",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "신미선",
+        "officerTel": "055-320-3024",
+        "officerEmail": "",
+        "referenceNo": "제2026-44호",
+        "linkedBidNoList": "",
+        "productName": "멀티미디어학과 컴퓨터 및 모니터 구매",
+        "productDetails": "[1^4321150701^데스크톱컴퓨터]",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "물품"
+      },
+      "refNo": "제2026-44호",
+      "linkedBidNtceNoList": "",
+      "matchedKeywords": [
+        "미디어"
+      ]
+    },
     {
       "bidId": "BID-R26BK01915726-000",
       "bidNtceNo": "R26BK01915726",
@@ -143021,78 +143153,6 @@
       },
       "matchedKeywords": [
         "리모델링"
-      ]
-    },
-    {
-      "bidId": "BID-R26BK01838253-000",
-      "bidNtceNo": "R26BK01838253",
-      "bidNtceOrd": "000",
-      "bidNtceNm": "2026학년도 김포과학기술고 야구부 동계전지훈련 숙식용역 업체 선정",
-      "ntceInsttNm": "경기도교육청 김포과학기술고등학교",
-      "dminsttNm": "경기도교육청 김포과학기술고등학교",
-      "assignBudgetAmt": 84470000,
-      "bidNtceRegistDt": "2026-11-21 19:45",
-      "bidClseDt": "2026-12-04 10:00",
-      "deadlineBasis": "",
-      "searchKeyword": "야구",
-      "region": "경기",
-      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01838253&bidPbancOrd=000",
-      "contractMethod": "제한경쟁 / 규격가격동시",
-      "contractMethods": [
-        "제한경쟁",
-        "규격가격동시"
-      ],
-      "contractMethodRaw": "제한경쟁",
-      "serviceType": "공고",
-      "businessType": "용역",
-      "documentUrls": [
-        {
-          "label": "공고규격서 1",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01838253&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
-        },
-        {
-          "label": "공고규격서 2",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01838253&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
-        },
-        {
-          "label": "상세 URL",
-          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01838253&bidPbancOrd=000"
-        }
-      ],
-      "detailInfo": {
-        "serviceType": "공고",
-        "businessType": "용역",
-        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01838253&bidPbancOrd=000",
-        "contractMethodRaw": "제한경쟁",
-        "bidMethod": "전자입찰",
-        "awardMethod": "규격가격동시입찰-제안적격자 중 예가 내 최저가 투찰자",
-        "contractType": "제한경쟁",
-        "noticeKind": "등록공고",
-        "restrictionRegion": "",
-        "bidBeginDt": "2026-11-23 10:00",
-        "bidClseDt": "2026-12-04 10:00",
-        "openDt": "2026-12-04 16:00",
-        "registerDeadline": "2026-12-03 18:00",
-        "opinionCloseDt": "",
-        "deliveryLimitDt": "",
-        "orderYear": "",
-        "orderMonth": "",
-        "department": "",
-        "officerName": "조세희",
-        "officerTel": "031-999-3605",
-        "officerEmail": "",
-        "referenceNo": "김포과학기술고 공고  제2026-65호",
-        "linkedBidNoList": "",
-        "productName": "",
-        "productDetails": "",
-        "purpose": "",
-        "quantity": "",
-        "unit": "",
-        "orderAmount": 0,
-        "rawBusinessDivision": ""
-      },
-      "matchedKeywords": [
-        "야구"
       ]
     },
     {
