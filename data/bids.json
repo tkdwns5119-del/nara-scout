@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-21T08:04:31.444Z",
+  "generatedAt": "2026-12-21T22:17:16.998Z",
   "timezone": "Asia/Seoul",
-  "fetchMode": "incremental",
-  "fetchDays": 3,
-  "lastFullRefreshAt": "2026-12-20T22:11:59.420Z",
-  "lastCompleteBidRefreshAt": "2026-12-20T22:11:59.420Z",
+  "fetchMode": "full",
+  "fetchDays": 30,
+  "lastFullRefreshAt": "2026-12-21T22:17:16.998Z",
+  "lastCompleteBidRefreshAt": "2026-12-21T22:17:16.998Z",
   "bidChunkDays": 7,
   "planLookaheadEndYm": "202706",
   "rangeDays": 30,
   "chunkDays": 15,
   "historyRetentionMonths": 12,
   "archiveMonthCount": 5,
-  "rangeBegin": "202611220000",
-  "rangeEnd": "202612212359",
-  "totalCount": 2031,
-  "rawCount": 61,
-  "successCalls": 162,
+  "rangeBegin": "202611230000",
+  "rangeEnd": "202612222359",
+  "totalCount": 2054,
+  "rawCount": 2491,
+  "successCalls": 486,
   "failedCalls": 0,
   "requestDelayMs": 1000,
   "maxPagesPerQuery": 5,
@@ -33,23 +33,1982 @@
     "note": "Triggered by an external scheduler via workflow_dispatch; GitHub cron is a backup that can start hours late."
   },
   "serviceStats": {
-    "공고": 1465,
-    "사전규격": 532,
+    "공고": 1485,
+    "사전규격": 535,
     "발주계획": 34
   },
   "categoryStats": {
-    "디스플레이/사이니지 계열": 165,
-    "미디어/파사드 계열": 159,
-    "ITS/VMS 계열": 49,
+    "디스플레이/사이니지 계열": 166,
+    "미디어/파사드 계열": 160,
+    "ITS/VMS 계열": 51,
     "버스정보(BIT/BIS) 계열": 52,
-    "전광판 외 간접 사업/문화시설": 335,
-    "전광판 외 간접 사업/건립": 641,
-    "전광판 외 간접 사업/리모델링": 231,
-    "전광판 외 간접 사업/체육시설": 399
+    "전광판 외 간접 사업/문화시설": 344,
+    "전광판 외 간접 사업/건립": 645,
+    "전광판 외 간접 사업/리모델링": 234,
+    "전광판 외 간접 사업/체육시설": 402
   },
   "errors": [],
   "warnings": [],
   "bids": [
+    {
+      "bidId": "BF-R26BD00318441",
+      "bidNtceNo": "BF-R26BD00318441",
+      "bidNtceOrd": "",
+      "bidNtceNm": "멀티미디어학과 컴퓨터 및 모니터 구매",
+      "ntceInsttNm": "인제대학교",
+      "dminsttNm": "인제대학교",
+      "assignBudgetAmt": 145965000,
+      "bidNtceRegistDt": "2026-12-21 23:29",
+      "bidClseDt": "2026-12-26 23:59",
+      "searchKeyword": "미디어",
+      "region": "전국",
+      "g2bUrl": "https://www.g2b.go.kr/search.do?category=TGONG&kwd=R26BD00318441",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318441&fileType=BFDTL&fileSeq=1"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "물품",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2026-12-26 23:59",
+        "deliveryLimitDt": "2027-02-19 00:00",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "신미선",
+        "officerTel": "055-320-3024",
+        "officerEmail": "",
+        "referenceNo": "제2026-44호",
+        "linkedBidNoList": "",
+        "productName": "멀티미디어학과 컴퓨터 및 모니터 구매",
+        "productDetails": "[1^4321150701^데스크톱컴퓨터]",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "물품"
+      },
+      "refNo": "제2026-44호",
+      "linkedBidNtceNoList": "",
+      "matchedKeywords": [
+        "미디어"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01918474-000",
+      "bidNtceNo": "R26BK01918474",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "당진시 지능형 교통체계(ITS) 유지관리 용역 입찰 공고(긴급)",
+      "ntceInsttNm": "충청남도 당진시",
+      "dminsttNm": "충청남도 당진시",
+      "assignBudgetAmt": 572240000,
+      "bidNtceRegistDt": "2026-12-21 21:37",
+      "bidClseDt": "2026-12-28 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "ITS",
+      "region": "충청",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918474&bidPbancOrd=000",
+      "contractMethod": "제한경쟁 / 적격심사",
+      "contractMethods": [
+        "제한경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918474&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918474&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918474&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918474&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918474&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918474&bidPbancOrd=000",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "적격심사제-관리규정외 수기심사(총점입력)",
+        "contractType": "제한경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-21 23:00",
+        "bidClseDt": "2026-12-28 10:00",
+        "openDt": "2026-12-28 11:00",
+        "registerDeadline": "2026-12-27 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "조준희",
+        "officerTel": "041-350-3413",
+        "officerEmail": "",
+        "referenceNo": "당진시 공고 제2026-3154호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "ITS"
+      ]
+    },
+    {
+      "bidId": "BF-R26BD00318427",
+      "bidNtceNo": "BF-R26BD00318427",
+      "bidNtceOrd": "",
+      "bidNtceNm": "한밭교육박물관 이전 및 신축공사 설계공모",
+      "ntceInsttNm": "조달청",
+      "dminsttNm": "대전광역시교육청",
+      "assignBudgetAmt": 831919000,
+      "bidNtceRegistDt": "2026-12-21 21:07",
+      "bidClseDt": "2026-12-24 23:59",
+      "searchKeyword": "신축",
+      "region": "대전",
+      "g2bUrl": "https://www.g2b.go.kr/search.do?category=TGONG&kwd=R26BD00318427",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318427&fileType=BFDTL&fileSeq=1"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "용역",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2026-12-24 23:59",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "구진용",
+        "officerTel": "070-4056-7586",
+        "officerEmail": "",
+        "referenceNo": "재정과-24939",
+        "linkedBidNoList": "",
+        "productName": "한밭교육박물관 이전 및 신축공사 설계공모",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "기술용역"
+      },
+      "refNo": "재정과-24939",
+      "linkedBidNtceNoList": "",
+      "matchedKeywords": [
+        "신축"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01918370-000",
+      "bidNtceNo": "R26BK01918370",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "2027년 폐형광등 및 폐LED조명 운반·처리 용역(단가계약)",
+      "ntceInsttNm": "경상북도 구미시",
+      "dminsttNm": "경상북도 구미시",
+      "assignBudgetAmt": 97900000,
+      "bidNtceRegistDt": "2026-12-21 20:17",
+      "bidClseDt": "2026-12-28 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "LED",
+      "region": "경상",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918370&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918370&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918370&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918370&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918370&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918370&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-22 10:00",
+        "bidClseDt": "2026-12-28 10:00",
+        "openDt": "2026-12-28 11:00",
+        "registerDeadline": "2026-12-27 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "안해진",
+        "officerTel": "054-480-5093",
+        "officerEmail": "",
+        "referenceNo": "구미시 공고 제2026-3687호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "LED"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01918372-000",
+      "bidNtceNo": "R26BK01918372",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "남강변 다목적 문화센터 건립공사(건축-레미콘)",
+      "ntceInsttNm": "경상남도 진주시",
+      "dminsttNm": "경상남도 진주시",
+      "assignBudgetAmt": 405619500,
+      "bidNtceRegistDt": "2026-12-21 20:13",
+      "bidClseDt": "2026-12-29 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "문화센터",
+      "region": "경상",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918372&bidPbancOrd=000",
+      "contractMethod": "제한경쟁 / 적격심사",
+      "contractMethods": [
+        "제한경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918372&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918372&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918372&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918372&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918372&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918372&bidPbancOrd=000",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "적격심사제-추정가격 10억원 미만이면서 고시금액 이상",
+        "contractType": "제한경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-22 10:00",
+        "bidClseDt": "2026-12-29 10:00",
+        "openDt": "2026-12-29 11:00",
+        "registerDeadline": "2026-12-28 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "이정용",
+        "officerTel": "055-749-8380",
+        "officerEmail": "",
+        "referenceNo": "진주시 공고 제2026-3126호",
+        "linkedBidNoList": "",
+        "productName": "레미콘",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "문화센터",
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01918360-000",
+      "bidNtceNo": "R26BK01918360",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "순천시 지식산업센터 건립 공사 전기 감리 용역(긴급)(PQ 후 가격입찰)",
+      "ntceInsttNm": "전남광주통합특별시 순천시",
+      "dminsttNm": "전남광주통합특별시 순천시",
+      "assignBudgetAmt": 290348000,
+      "bidNtceRegistDt": "2026-12-21 20:05",
+      "bidClseDt": "2026-12-28 12:00",
+      "deadlineBasis": "",
+      "searchKeyword": "건립",
+      "region": "광주",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918360&bidPbancOrd=000",
+      "contractMethod": "지명경쟁 / 적격심사",
+      "contractMethods": [
+        "지명경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "지명경쟁",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918360&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918360&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918360&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=05"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918360&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918360&bidPbancOrd=000",
+        "contractMethodRaw": "지명경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "적격심사제-추정가격이 5억원 미만인 P.Q 대상 기술용역의 평가기준",
+        "contractType": "지명경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-23 09:00",
+        "bidClseDt": "2026-12-28 12:00",
+        "openDt": "2026-12-28 13:00",
+        "registerDeadline": "2026-12-27 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "김도연",
+        "officerTel": "061-749-5685",
+        "officerEmail": "",
+        "referenceNo": "순천시재무관 공고 제2026-2298호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BF-R26BD00318416",
+      "bidNtceNo": "BF-R26BD00318416",
+      "bidNtceOrd": "",
+      "bidNtceNm": "2027년 창녕군립수영장  액화석유가스(LPG) 단가 입찰공고",
+      "ntceInsttNm": "창녕군시설관리공단",
+      "dminsttNm": "창녕군시설관리공단",
+      "assignBudgetAmt": 149999137,
+      "bidNtceRegistDt": "2026-12-21 20:04",
+      "bidClseDt": "2026-12-26 23:59",
+      "searchKeyword": "수영장",
+      "region": "전국",
+      "g2bUrl": "https://www.g2b.go.kr/search.do?category=TGONG&kwd=R26BD00318416",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318416&fileType=BFDTL&fileSeq=1"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "물품",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2026-12-26 23:59",
+        "deliveryLimitDt": "2027-12-31 00:00",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "성현철",
+        "officerTel": "055-533-9942",
+        "officerEmail": "",
+        "referenceNo": "창녕군시설관리공단 공고 2026-제66호",
+        "linkedBidNoList": "",
+        "productName": "2027년 창녕군립수영장  액화석유가스(LPG) 단가 입찰공고",
+        "productDetails": "[1^1511151001^액화석유가스]",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "물품"
+      },
+      "refNo": "창녕군시설관리공단 공고 2026-제66호",
+      "linkedBidNtceNoList": "",
+      "matchedKeywords": [
+        "수영장"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01918211-000",
+      "bidNtceNo": "R26BK01918211",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "2027 춘천시민축구단 선수단[성인, 유소년] 전세버스 임차 입찰 선정 모집 공고",
+      "ntceInsttNm": "춘천시민축구단 사회적협동조합",
+      "dminsttNm": "춘천시민축구단 사회적협동조합",
+      "assignBudgetAmt": 170000001,
+      "bidNtceRegistDt": "2026-12-21 19:10",
+      "bidClseDt": "2027-01-11 10:00",
+      "deadlineBasis": "개찰",
+      "searchKeyword": "축구",
+      "region": "전국",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918211&bidPbancOrd=000",
+      "contractMethod": "제한경쟁 / 협상계약",
+      "contractMethods": [
+        "제한경쟁",
+        "협상계약"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918211&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918211&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918211&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918211&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918211&bidPbancOrd=000",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "직찰",
+        "awardMethod": "협상에의한계약-협상에 의한 낙찰자 결정",
+        "contractType": "제한경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "2027-01-11 10:00",
+        "registerDeadline": "",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "김수연",
+        "officerTel": "033-261-4734",
+        "officerEmail": "",
+        "referenceNo": "2026-06호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "축구"
+      ]
+    },
+    {
+      "bidId": "BF-R26BD00318403",
+      "bidNtceNo": "BF-R26BD00318403",
+      "bidNtceOrd": "",
+      "bidNtceNm": "그린바이오 융복합센터 감독권한대행 등 건설사업관리용역-1차",
+      "ntceInsttNm": "조달청",
+      "dminsttNm": "충남대학교",
+      "assignBudgetAmt": 3890000000,
+      "bidNtceRegistDt": "2026-12-21 18:59",
+      "bidClseDt": "2026-12-27 23:59",
+      "searchKeyword": "복합센터",
+      "region": "충청",
+      "g2bUrl": "https://www.g2b.go.kr/search.do?category=TGONG&kwd=R26BD00318403",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318403&fileType=BFDTL&fileSeq=1"
+        },
+        {
+          "label": "규격문서 2",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318403&fileType=BFDTL&fileSeq=2"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "용역",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2026-12-27 23:59",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "안광원",
+        "officerTel": "070-4056-7566",
+        "officerEmail": "",
+        "referenceNo": "시설과-15835",
+        "linkedBidNoList": "",
+        "productName": "그린바이오 융복합센터 감독권한대행 등 건설사업관리용역-1차",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "기술용역"
+      },
+      "refNo": "시설과-15835",
+      "linkedBidNtceNoList": "",
+      "matchedKeywords": [
+        "복합센터"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01918213-000",
+      "bidNtceNo": "R26BK01918213",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "강릉시 남부권 수영장 건립공사(건축, 토목) 2차분 관급(H빔)",
+      "ntceInsttNm": "강원특별자치도 강릉시",
+      "dminsttNm": "강원특별자치도 강릉시",
+      "assignBudgetAmt": 48657180,
+      "bidNtceRegistDt": "2026-12-21 18:53",
+      "bidClseDt": "2026-12-28 11:00",
+      "deadlineBasis": "",
+      "searchKeyword": "건립",
+      "region": "강원",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918213&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918213&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918213&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918213&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918213&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918213&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918213&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-22 10:00",
+        "bidClseDt": "2026-12-28 11:00",
+        "openDt": "2026-12-28 12:00",
+        "registerDeadline": "2026-12-27 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "김경민",
+        "officerTel": "033-640-5474",
+        "officerEmail": "",
+        "referenceNo": "회계과-22135",
+        "linkedBidNoList": "",
+        "productName": "H빔",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "건립",
+        "수영장"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01918191-000",
+      "bidNtceNo": "R26BK01918191",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "장애인복지관 본관 25년 그린리모델링사업(전기) 관급(태양광발전장치)",
+      "ntceInsttNm": "강원특별자치도 강릉시",
+      "dminsttNm": "강원특별자치도 강릉시",
+      "assignBudgetAmt": 67595000,
+      "bidNtceRegistDt": "2026-12-21 18:46",
+      "bidClseDt": "2026-12-28 11:00",
+      "deadlineBasis": "",
+      "searchKeyword": "리모델링",
+      "region": "강원",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918191&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918191&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918191&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918191&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918191&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918191&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918191&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-22 10:00",
+        "bidClseDt": "2026-12-28 11:00",
+        "openDt": "2026-12-28 12:00",
+        "registerDeadline": "2026-12-27 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "김경민",
+        "officerTel": "033-640-5474",
+        "officerEmail": "",
+        "referenceNo": "회계과-22170",
+        "linkedBidNoList": "",
+        "productName": "태양광발전장치",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "리모델링"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01918160-000",
+      "bidNtceNo": "R26BK01918160",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "대천여중 학교공간혁신 및 그린스마트미래학교 리모델링 냉난방기 구입 설치",
+      "ntceInsttNm": "충청남도교육청 충청남도보령교육지원청",
+      "dminsttNm": "충청남도교육청 충청남도보령교육지원청",
+      "assignBudgetAmt": 103070000,
+      "bidNtceRegistDt": "2026-12-21 18:37",
+      "bidClseDt": "2026-12-28 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "리모델링",
+      "region": "충청",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918160&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918160&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918160&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918160&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918160&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918160&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918160&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-22 10:00",
+        "bidClseDt": "2026-12-28 10:00",
+        "openDt": "2026-12-28 11:00",
+        "registerDeadline": "2026-12-27 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "배하영",
+        "officerTel": "041-930-6432",
+        "officerEmail": "",
+        "referenceNo": "보령교육지원청-2026",
+        "linkedBidNoList": "",
+        "productName": "전기히트펌프",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "리모델링"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01915747-000",
+      "bidNtceNo": "R26BK01915747",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "건원초 체육관 냉난방개선공사 냉난방기 구매 및 설치",
+      "ntceInsttNm": "경기도교육청 경기도구리남양주교육지원청",
+      "dminsttNm": "경기도교육청 경기도구리남양주교육지원청",
+      "assignBudgetAmt": 86219000,
+      "bidNtceRegistDt": "2026-12-21 18:29",
+      "bidClseDt": "2026-12-28 11:00",
+      "deadlineBasis": "",
+      "searchKeyword": "체육관",
+      "region": "경기",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915747&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01915747&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01915747&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01915747&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01915747&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915747&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01915747&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-22 11:00",
+        "bidClseDt": "2026-12-28 11:00",
+        "openDt": "2026-12-28 12:00",
+        "registerDeadline": "2026-12-27 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "이수현",
+        "officerTel": "031-550-6249",
+        "officerEmail": "",
+        "referenceNo": "경기도구리남양주교육지원청 공고 제2026-434호",
+        "linkedBidNoList": "",
+        "productName": "전기히트펌프",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "체육관"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01918124-000",
+      "bidNtceNo": "R26BK01918124",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "고성군 생활자원회수센터 건립사업 감독 권한 대행 등 건설사업관리 용역(P.Q후 가격입찰)[긴급]",
+      "ntceInsttNm": "경상남도 고성군",
+      "dminsttNm": "경상남도 고성군",
+      "assignBudgetAmt": 1807500000,
+      "bidNtceRegistDt": "2026-12-21 18:28",
+      "bidClseDt": "2026-12-28 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "건립",
+      "region": "경상",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918124&bidPbancOrd=000",
+      "contractMethod": "지명경쟁 / 적격심사",
+      "contractMethods": [
+        "지명경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "지명경쟁",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918124&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918124&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918124&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=05"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918124&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918124&bidPbancOrd=000",
+        "contractMethodRaw": "지명경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "적격심사제-추정가격이 10억원 이상인 P.Q대상 기술용역의 평가기준",
+        "contractType": "지명경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-23 10:00",
+        "bidClseDt": "2026-12-28 10:00",
+        "openDt": "2026-12-28 11:00",
+        "registerDeadline": "2026-12-27 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "박준호",
+        "officerTel": "055-670-2283",
+        "officerEmail": "",
+        "referenceNo": "업무 집중",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01917652-000",
+      "bidNtceNo": "R26BK01917652",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "정읍제일고 학교복합문화센터 건립공사 건설폐기물처리용역",
+      "ntceInsttNm": "전북특별자치도교육청 전북특별자치도정읍교육지원청",
+      "dminsttNm": "전북특별자치도교육청 전북특별자치도정읍교육지원청",
+      "assignBudgetAmt": 467952000,
+      "bidNtceRegistDt": "2026-12-21 18:20",
+      "bidClseDt": "2026-12-29 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "문화센터",
+      "region": "전라",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917652&bidPbancOrd=000",
+      "contractMethod": "제한경쟁 / 적격심사",
+      "contractMethods": [
+        "제한경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917652&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917652&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917652&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917652&bidPbancOrd=000&fileType=&fileSeq=6&prcmBsneSeCd=03"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917652&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917652&bidPbancOrd=000",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "적격심사제-추정가격 5억원 미만 2억원 이상인 용역",
+        "contractType": "제한경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-23 10:00",
+        "bidClseDt": "2026-12-29 10:00",
+        "openDt": "2026-12-29 11:00",
+        "registerDeadline": "2026-12-28 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "박유정",
+        "officerTel": "063-530-3062",
+        "officerEmail": "",
+        "referenceNo": "전북특별자치도정읍교육지원청 공고 제2026-251호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "문화센터",
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01909423-001",
+      "bidNtceNo": "R26BK01909423",
+      "bidNtceOrd": "001",
+      "bidNtceNm": "일로농공단지 청년문화센터 건립사업 전기공사 비상주감리용역",
+      "ntceInsttNm": "전남광주통합특별시 무안군",
+      "dminsttNm": "전남광주통합특별시 무안군",
+      "assignBudgetAmt": 35849000,
+      "bidNtceRegistDt": "2026-12-21 18:14",
+      "bidClseDt": "2026-12-22 11:00",
+      "deadlineBasis": "",
+      "searchKeyword": "문화센터",
+      "region": "광주",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909423&bidPbancOrd=001",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01909423&bidPbancOrd=001&fileType=&fileSeq=1&prcmBsneSeCd=05"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909423&bidPbancOrd=001"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909423&bidPbancOrd=001",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "취소공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-18 10:00",
+        "bidClseDt": "2026-12-22 11:00",
+        "openDt": "2026-12-22 12:00",
+        "registerDeadline": "2026-12-21 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "최재명",
+        "officerTel": "061-450-5368",
+        "officerEmail": "",
+        "referenceNo": "무안군재무관공고 제2026-629호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "문화센터",
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01909497-001",
+      "bidNtceNo": "R26BK01909497",
+      "bidNtceOrd": "001",
+      "bidNtceNm": "무안 도자 소공인 복합지원센터 건립사업 전기공사 비상주감리용역",
+      "ntceInsttNm": "전남광주통합특별시 무안군",
+      "dminsttNm": "전남광주통합특별시 무안군",
+      "assignBudgetAmt": 32824000,
+      "bidNtceRegistDt": "2026-12-21 18:13",
+      "bidClseDt": "2026-12-22 11:00",
+      "deadlineBasis": "",
+      "searchKeyword": "건립",
+      "region": "광주",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909497&bidPbancOrd=001",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01909497&bidPbancOrd=001&fileType=&fileSeq=1&prcmBsneSeCd=05"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909497&bidPbancOrd=001"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909497&bidPbancOrd=001",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "취소공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-18 10:00",
+        "bidClseDt": "2026-12-22 11:00",
+        "openDt": "2026-12-22 12:00",
+        "registerDeadline": "2026-12-21 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "최재명",
+        "officerTel": "061-450-5368",
+        "officerEmail": "",
+        "referenceNo": "무안군재무관공고 제2026-628호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01917603-000",
+      "bidNtceNo": "R26BK01917603",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "정읍제일고 학교복합문화센터 건립공사 관급자재(콘크리트파일) 구매",
+      "ntceInsttNm": "전북특별자치도교육청 전북특별자치도정읍교육지원청",
+      "dminsttNm": "전북특별자치도교육청 전북특별자치도정읍교육지원청",
+      "assignBudgetAmt": 134072290,
+      "bidNtceRegistDt": "2026-12-21 18:12",
+      "bidClseDt": "2026-12-29 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "문화센터",
+      "region": "전라",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917603&bidPbancOrd=000",
+      "contractMethod": "제한경쟁 / 적격심사",
+      "contractMethods": [
+        "제한경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917603&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917603&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917603&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917603&bidPbancOrd=000&fileType=&fileSeq=6&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917603&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917603&bidPbancOrd=000",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "적격심사제-추정가격 고시금액 미만",
+        "contractType": "제한경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-23 10:00",
+        "bidClseDt": "2026-12-29 10:00",
+        "openDt": "2026-12-29 11:00",
+        "registerDeadline": "2026-12-28 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "박유정",
+        "officerTel": "063-530-3062",
+        "officerEmail": "",
+        "referenceNo": "전북특별자치도정읍교육지원청 공고 제2026-250호",
+        "linkedBidNoList": "",
+        "productName": "콘크리트파일",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "문화센터",
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01917538-000",
+      "bidNtceNo": "R26BK01917538",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "정읍제일고 학교복합문화센터 건립 관급자재(무대장치) 제작설치",
+      "ntceInsttNm": "전북특별자치도교육청 전북특별자치도정읍교육지원청",
+      "dminsttNm": "전북특별자치도교육청 전북특별자치도정읍교육지원청",
+      "assignBudgetAmt": 207808000,
+      "bidNtceRegistDt": "2026-12-21 18:07",
+      "bidClseDt": "2026-12-29 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "문화센터",
+      "region": "전라",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917538&bidPbancOrd=000",
+      "contractMethod": "제한경쟁 / 적격심사",
+      "contractMethods": [
+        "제한경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917538&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917538&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917538&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917538&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917538&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917538&bidPbancOrd=000",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "적격심사제-추정가격 고시금액 미만",
+        "contractType": "제한경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-23 10:00",
+        "bidClseDt": "2026-12-29 10:00",
+        "openDt": "2026-12-29 11:00",
+        "registerDeadline": "2026-12-28 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "박유정",
+        "officerTel": "063-530-3062",
+        "officerEmail": "",
+        "referenceNo": "전북특별자치도정읍교육지원청 공고 제2026-249호",
+        "linkedBidNoList": "",
+        "productName": "무대장치",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "문화센터",
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01918033-000",
+      "bidNtceNo": "R26BK01918033",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "2027 구미생활문화센터 청소용역",
+      "ntceInsttNm": "재단법인 구미문화재단",
+      "dminsttNm": "재단법인 구미문화재단",
+      "assignBudgetAmt": 49776000,
+      "bidNtceRegistDt": "2026-12-21 17:54",
+      "bidClseDt": "2026-12-28 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "문화센터",
+      "region": "전국",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918033&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918033&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01918033&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918033&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01918033&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-22 10:00",
+        "bidClseDt": "2026-12-28 10:00",
+        "openDt": "2026-12-28 15:00",
+        "registerDeadline": "2026-12-24 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "김지윤",
+        "officerTel": "054-441-7414",
+        "officerEmail": "",
+        "referenceNo": "(재)구미문화재단 공고 제2026-70호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "문화센터"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01916984-000",
+      "bidNtceNo": "R26BK01916984",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "대구오페라하우스 리모델링사업 무대조명장치 구매·설치",
+      "ntceInsttNm": "조달청 대구지방조달청",
+      "dminsttNm": "대구광역시 도시건설본부",
+      "assignBudgetAmt": 3024613930,
+      "bidNtceRegistDt": "2026-12-21 17:42",
+      "bidClseDt": "2027-02-03 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "리모델링",
+      "region": "대구",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916984&bidPbancOrd=000",
+      "contractMethod": "일반경쟁 / 규격가격동시",
+      "contractMethods": [
+        "일반경쟁",
+        "규격가격동시"
+      ],
+      "contractMethodRaw": "일반경쟁",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01916984&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01916984&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01916984&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01916984&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916984&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01916984&bidPbancOrd=000",
+        "contractMethodRaw": "일반경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "규격가격동시입찰-제안적격자 중 예가 내 최저가 투찰자",
+        "contractType": "일반경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2027-02-01 10:00",
+        "bidClseDt": "2027-02-03 10:00",
+        "openDt": "2027-02-03 11:00",
+        "registerDeadline": "2027-02-02 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "이현서",
+        "officerTel": "070-4056-7974",
+        "officerEmail": "",
+        "referenceNo": "",
+        "linkedBidNoList": "",
+        "productName": "무대조명장치",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "리모델링"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01917995-000",
+      "bidNtceNo": "R26BK01917995",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "초월 체육문화복합센터 건립사업 폐기물처리용역",
+      "ntceInsttNm": "경기도 광주시",
+      "dminsttNm": "경기도 광주시",
+      "assignBudgetAmt": 76464000,
+      "bidNtceRegistDt": "2026-12-21 17:42",
+      "bidClseDt": "2026-12-28 11:00",
+      "deadlineBasis": "",
+      "searchKeyword": "복합센터",
+      "region": "경기",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917995&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917995&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917995&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917995&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917995&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917995&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-21 22:00",
+        "bidClseDt": "2026-12-28 11:00",
+        "openDt": "2026-12-28 12:00",
+        "registerDeadline": "2026-12-27 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "신동준",
+        "officerTel": "031-760-2777",
+        "officerEmail": "",
+        "referenceNo": "광주시 공고 제2026-3440호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "복합센터",
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01917960-000",
+      "bidNtceNo": "R26BK01917960",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "문화플랫폼SOC복합커뮤니티센터 액화가스(LPG) 공급 단가계약",
+      "ntceInsttNm": "태백시시설관리공단",
+      "dminsttNm": "태백시시설관리공단",
+      "assignBudgetAmt": 108000000,
+      "bidNtceRegistDt": "2026-12-21 17:38",
+      "bidClseDt": "2026-12-28 18:00",
+      "deadlineBasis": "",
+      "searchKeyword": "커뮤니티센터",
+      "region": "전국",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917960&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917960&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917960&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917960&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917960&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917960&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917960&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-21 18:00",
+        "bidClseDt": "2026-12-28 18:00",
+        "openDt": "2026-12-29 11:00",
+        "registerDeadline": "2026-12-27 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "김동민",
+        "officerTel": "033-806-5004",
+        "officerEmail": "",
+        "referenceNo": "태백시시설관리공단 공고 제2026-4호",
+        "linkedBidNoList": "",
+        "productName": "액화석유가스",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "커뮤니티센터"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01917899-000",
+      "bidNtceNo": "R26BK01917899",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "2027년 익산시 지능형교통체계(ITS) 유지관리 용역",
+      "ntceInsttNm": "전북특별자치도 익산시",
+      "dminsttNm": "전북특별자치도 익산시",
+      "assignBudgetAmt": 296690000,
+      "bidNtceRegistDt": "2026-12-21 17:28",
+      "bidClseDt": "2026-12-28 10:30",
+      "deadlineBasis": "",
+      "searchKeyword": "ITS",
+      "region": "전라",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917899&bidPbancOrd=000",
+      "contractMethod": "제한경쟁 / 적격심사",
+      "contractMethods": [
+        "제한경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917899&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917899&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917899&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917899&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 5",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917899&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=03"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917899&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917899&bidPbancOrd=000",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "적격심사제-관리규정외 수기심사(총점입력)",
+        "contractType": "제한경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-23 10:30",
+        "bidClseDt": "2026-12-28 10:30",
+        "openDt": "2026-12-28 11:30",
+        "registerDeadline": "2026-12-27 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "신재원",
+        "officerTel": "063-859-5665",
+        "officerEmail": "",
+        "referenceNo": "익산시 공고 제2026-3451호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "ITS"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01917826-000",
+      "bidNtceNo": "R26BK01917826",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "2027 구미영상미디어센터 및 드림큐브 청소용역",
+      "ntceInsttNm": "재단법인 구미문화재단",
+      "dminsttNm": "재단법인 구미문화재단",
+      "assignBudgetAmt": 49824000,
+      "bidNtceRegistDt": "2026-12-21 17:25",
+      "bidClseDt": "2026-12-28 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "미디어",
+      "region": "전국",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917826&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917826&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917826&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917826&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917826&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-22 10:00",
+        "bidClseDt": "2026-12-28 10:00",
+        "openDt": "2026-12-28 15:00",
+        "registerDeadline": "2026-12-24 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "김지윤",
+        "officerTel": "054-441-7414",
+        "officerEmail": "",
+        "referenceNo": "(재)구미문화재단 공고 제2026-69호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "미디어"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01917861-000",
+      "bidNtceNo": "R26BK01917861",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "태백국민체육센터(LPG)공급 단가계약",
+      "ntceInsttNm": "태백시시설관리공단",
+      "dminsttNm": "태백시시설관리공단",
+      "assignBudgetAmt": 113000000,
+      "bidNtceRegistDt": "2026-12-21 17:15",
+      "bidClseDt": "2026-12-28 18:00",
+      "deadlineBasis": "",
+      "searchKeyword": "체육센터",
+      "region": "전국",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917861&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917861&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917861&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917861&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01917861&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917861&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917861&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-21 18:00",
+        "bidClseDt": "2026-12-28 18:00",
+        "openDt": "2026-12-29 11:00",
+        "registerDeadline": "2026-12-27 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "김동민",
+        "officerTel": "033-806-5004",
+        "officerEmail": "",
+        "referenceNo": "태백시시설관리공단 공고 제2026-3호",
+        "linkedBidNoList": "",
+        "productName": "액화석유가스",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "체육센터"
+      ]
+    },
     {
       "bidId": "BID-R26BK01917751-000",
       "bidNtceNo": "R26BK01917751",
@@ -3741,70 +5700,6 @@
       "linkedBidNtceNoList": "",
       "matchedKeywords": [
         "ITS"
-      ]
-    },
-    {
-      "bidId": "BF-R26BD00318029",
-      "bidNtceNo": "BF-R26BD00318029",
-      "bidNtceOrd": "",
-      "bidNtceNm": "멀티미디어학과 컴퓨터 및 모니터 구매",
-      "ntceInsttNm": "인제대학교",
-      "dminsttNm": "인제대학교",
-      "assignBudgetAmt": 145965000,
-      "bidNtceRegistDt": "2026-12-21 03:26",
-      "bidClseDt": "2026-12-26 23:59",
-      "searchKeyword": "미디어",
-      "region": "전국",
-      "g2bUrl": "https://www.g2b.go.kr/search.do?category=TGONG&kwd=R26BD00318029",
-      "contractMethod": "사전규격",
-      "contractMethods": [
-        "사전규격"
-      ],
-      "contractMethodRaw": "",
-      "serviceType": "사전규격",
-      "businessType": "물품",
-      "documentUrls": [
-        {
-          "label": "규격문서 1",
-          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318029&fileType=BFDTL&fileSeq=1"
-        }
-      ],
-      "detailInfo": {
-        "serviceType": "사전규격",
-        "businessType": "물품",
-        "originalPageUrl": "",
-        "contractMethodRaw": "",
-        "bidMethod": "",
-        "awardMethod": "",
-        "contractType": "",
-        "noticeKind": "",
-        "restrictionRegion": "",
-        "bidBeginDt": "",
-        "bidClseDt": "",
-        "openDt": "",
-        "registerDeadline": "",
-        "opinionCloseDt": "2026-12-26 23:59",
-        "deliveryLimitDt": "2027-02-12 00:00",
-        "orderYear": "",
-        "orderMonth": "",
-        "department": "",
-        "officerName": "신미선",
-        "officerTel": "055-320-3024",
-        "officerEmail": "",
-        "referenceNo": "제2026-44호",
-        "linkedBidNoList": "",
-        "productName": "멀티미디어학과 컴퓨터 및 모니터 구매",
-        "productDetails": "[1^4321150701^데스크톱컴퓨터]",
-        "purpose": "",
-        "quantity": "",
-        "unit": "",
-        "orderAmount": 0,
-        "rawBusinessDivision": "물품"
-      },
-      "refNo": "제2026-44호",
-      "linkedBidNtceNoList": "",
-      "matchedKeywords": [
-        "미디어"
       ]
     },
     {
@@ -12494,7 +14389,7 @@
         "officerTel": "061-550-0561",
         "officerEmail": "",
         "referenceNo": "행정지원과-144472",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01915885",
         "productName": "[긴급] 완도수산고 본관동 재난위험시설 리모델링 건축공사 감리용역",
         "productDetails": "",
         "purpose": "",
@@ -12504,7 +14399,7 @@
         "rawBusinessDivision": "기술용역"
       },
       "refNo": "행정지원과-144472",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01915885",
       "matchedKeywords": [
         "리모델링"
       ]
@@ -15043,7 +16938,7 @@
         "officerTel": "061-850-5164",
         "officerEmail": "",
         "referenceNo": "시설관리사업소-6171",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01916534",
         "productName": "보성 반다비 체육센터 건립공사 건축상주감리 용역",
         "productDetails": "",
         "purpose": "",
@@ -15053,7 +16948,7 @@
         "rawBusinessDivision": "기술용역"
       },
       "refNo": "시설관리사업소-6171",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01916534",
       "matchedKeywords": [
         "체육센터",
         "건립"
@@ -15691,7 +17586,7 @@
         "officerTel": "061-360-2813",
         "officerEmail": "",
         "referenceNo": "곡성군공고 제2026-1332호",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01916806",
         "productName": "곡성 정해박해 평화순례길 다목적복합센터 외부14처 조형물 제작 구입(긴급)",
         "productDetails": "[1^6012100201^조형물]",
         "purpose": "",
@@ -15701,7 +17596,7 @@
         "rawBusinessDivision": "물품"
       },
       "refNo": "곡성군공고 제2026-1332호",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01916806",
       "matchedKeywords": [
         "복합센터"
       ]
@@ -18954,7 +20849,7 @@
         "officerTel": "043-850-5625",
         "officerEmail": "",
         "referenceNo": "체육진흥과-16273",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01917607",
         "productName": "2027년종합운동장청소용역",
         "productDetails": "",
         "purpose": "",
@@ -18964,7 +20859,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "체육진흥과-16273",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01917607",
       "matchedKeywords": [
         "운동장"
       ]
@@ -19353,157 +21248,6 @@
         "rawBusinessDivision": ""
       },
       "matchedKeywords": [
-        "건립"
-      ]
-    },
-    {
-      "bidId": "BID-R26BK01909497-000",
-      "bidNtceNo": "R26BK01909497",
-      "bidNtceOrd": "000",
-      "bidNtceNm": "무안 도자 소공인 복합지원센터 건립사업 전기공사 비상주감리용역",
-      "ntceInsttNm": "전남광주통합특별시 무안군",
-      "dminsttNm": "전남광주통합특별시 무안군",
-      "assignBudgetAmt": 32824000,
-      "bidNtceRegistDt": "2026-12-16 16:35",
-      "bidClseDt": "2026-12-22 11:00",
-      "deadlineBasis": "",
-      "searchKeyword": "건립",
-      "region": "광주",
-      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909497&bidPbancOrd=000",
-      "contractMethod": "수의계약",
-      "contractMethods": [
-        "수의계약"
-      ],
-      "contractMethodRaw": "수의계약",
-      "serviceType": "공고",
-      "businessType": "용역",
-      "documentUrls": [
-        {
-          "label": "공고규격서 1",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01909497&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=05"
-        },
-        {
-          "label": "공고규격서 2",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01909497&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=05"
-        },
-        {
-          "label": "공고규격서 3",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01909497&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=05"
-        },
-        {
-          "label": "상세 URL",
-          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909497&bidPbancOrd=000"
-        }
-      ],
-      "detailInfo": {
-        "serviceType": "공고",
-        "businessType": "용역",
-        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909497&bidPbancOrd=000",
-        "contractMethodRaw": "수의계약",
-        "bidMethod": "전자입찰",
-        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
-        "contractType": "수의계약",
-        "noticeKind": "등록공고",
-        "restrictionRegion": "",
-        "bidBeginDt": "2026-12-18 10:00",
-        "bidClseDt": "2026-12-22 11:00",
-        "openDt": "2026-12-22 12:00",
-        "registerDeadline": "2026-12-21 18:00",
-        "opinionCloseDt": "",
-        "deliveryLimitDt": "",
-        "orderYear": "",
-        "orderMonth": "",
-        "department": "",
-        "officerName": "최재명",
-        "officerTel": "061-450-5368",
-        "officerEmail": "",
-        "referenceNo": "무안군재무관공고 제2026-619호",
-        "linkedBidNoList": "",
-        "productName": "",
-        "productDetails": "",
-        "purpose": "",
-        "quantity": "",
-        "unit": "",
-        "orderAmount": 0,
-        "rawBusinessDivision": ""
-      },
-      "matchedKeywords": [
-        "건립"
-      ]
-    },
-    {
-      "bidId": "BID-R26BK01909423-000",
-      "bidNtceNo": "R26BK01909423",
-      "bidNtceOrd": "000",
-      "bidNtceNm": "일로농공단지 청년문화센터 건립사업 전기공사 비상주감리용역",
-      "ntceInsttNm": "전남광주통합특별시 무안군",
-      "dminsttNm": "전남광주통합특별시 무안군",
-      "assignBudgetAmt": 35849000,
-      "bidNtceRegistDt": "2026-12-16 16:32",
-      "bidClseDt": "2026-12-22 11:00",
-      "deadlineBasis": "",
-      "searchKeyword": "문화센터",
-      "region": "광주",
-      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909423&bidPbancOrd=000",
-      "contractMethod": "수의계약",
-      "contractMethods": [
-        "수의계약"
-      ],
-      "contractMethodRaw": "수의계약",
-      "serviceType": "공고",
-      "businessType": "용역",
-      "documentUrls": [
-        {
-          "label": "공고규격서 1",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01909423&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=05"
-        },
-        {
-          "label": "공고규격서 2",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01909423&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=05"
-        },
-        {
-          "label": "공고규격서 3",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01909423&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=05"
-        },
-        {
-          "label": "상세 URL",
-          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909423&bidPbancOrd=000"
-        }
-      ],
-      "detailInfo": {
-        "serviceType": "공고",
-        "businessType": "용역",
-        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01909423&bidPbancOrd=000",
-        "contractMethodRaw": "수의계약",
-        "bidMethod": "전자입찰",
-        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
-        "contractType": "수의계약",
-        "noticeKind": "등록공고",
-        "restrictionRegion": "",
-        "bidBeginDt": "2026-12-18 10:00",
-        "bidClseDt": "2026-12-22 11:00",
-        "openDt": "2026-12-22 12:00",
-        "registerDeadline": "2026-12-21 18:00",
-        "opinionCloseDt": "",
-        "deliveryLimitDt": "",
-        "orderYear": "",
-        "orderMonth": "",
-        "department": "",
-        "officerName": "최재명",
-        "officerTel": "061-450-5368",
-        "officerEmail": "",
-        "referenceNo": "무안군재무관공고 제2026-618호",
-        "linkedBidNoList": "",
-        "productName": "",
-        "productDetails": "",
-        "purpose": "",
-        "quantity": "",
-        "unit": "",
-        "orderAmount": 0,
-        "rawBusinessDivision": ""
-      },
-      "matchedKeywords": [
-        "문화센터",
         "건립"
       ]
     },
@@ -21154,7 +22898,7 @@
         "officerTel": "",
         "officerEmail": "",
         "referenceNo": "교육시설과-12085(2026. 12. 16.)",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01915747",
         "productName": "건원초 체육관 냉난방개선공사 냉난방기 구매 및 설치",
         "productDetails": "[1^4010180601^전기히트펌프],[2^4010178701^히트펌프용실내기]",
         "purpose": "",
@@ -21164,7 +22908,7 @@
         "rawBusinessDivision": "물품"
       },
       "refNo": "교육시설과-12085(2026. 12. 16.)",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01915747",
       "matchedKeywords": [
         "체육관"
       ]
@@ -22806,7 +24550,7 @@
         "officerTel": "055-639-8106",
         "officerEmail": "",
         "referenceNo": "레져사업부-5737",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01913352",
         "productName": "2027년 반다비체육센터 환경정비 용역",
         "productDetails": "",
         "purpose": "",
@@ -22816,7 +24560,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "레져사업부-5737",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01913352",
       "matchedKeywords": [
         "체육센터"
       ]
@@ -22981,7 +24725,7 @@
       "dminsttNm": "국세청 인천지방국세청",
       "assignBudgetAmt": 443654000,
       "bidNtceRegistDt": "2026-12-16 09:04",
-      "bidClseDt": "2026-12-21 16:00",
+      "bidClseDt": "2026-12-22 12:00",
       "deadlineBasis": "",
       "searchKeyword": "신축",
       "region": "인천",
@@ -23009,9 +24753,9 @@
         "contractType": "수의계약",
         "noticeKind": "등록공고",
         "restrictionRegion": "",
-        "bidBeginDt": "2026-12-21 14:00",
-        "bidClseDt": "2026-12-21 16:00",
-        "openDt": "2026-12-21 17:00",
+        "bidBeginDt": "2026-12-22 10:00",
+        "bidClseDt": "2026-12-22 12:00",
+        "openDt": "2026-12-22 13:00",
         "registerDeadline": "2026-12-17 18:00",
         "opinionCloseDt": "",
         "deliveryLimitDt": "",
@@ -25339,7 +27083,7 @@
         "officerTel": "063-859-5665",
         "officerEmail": "",
         "referenceNo": "회계과-36275",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01917899",
         "productName": "2027년 익산시 지능형교통체계(ITS) 유지관리 용역",
         "productDetails": "",
         "purpose": "",
@@ -25349,7 +27093,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "회계과-36275",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01917899",
       "matchedKeywords": [
         "ITS"
       ]
@@ -26300,7 +28044,7 @@
         "officerTel": "02-2001-7723",
         "officerEmail": "",
         "referenceNo": "한국언론진흥재단 제2026-181호",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01906099",
         "productName": "중소기업은행 2027년도 IBK소셜미디어 운영대행사 선정",
         "productDetails": "",
         "purpose": "",
@@ -26310,7 +28054,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "한국언론진흥재단 제2026-181호",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01906099",
       "matchedKeywords": [
         "미디어"
       ]
@@ -27240,7 +28984,7 @@
         "officerTel": "",
         "officerEmail": "",
         "referenceNo": "달성군 공고 제2026-2626호",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01915934",
         "productName": "달성군장애인복지관 그린리모델링 건설사업관리 용역",
         "productDetails": "",
         "purpose": "",
@@ -27250,7 +28994,7 @@
         "rawBusinessDivision": "기술용역"
       },
       "refNo": "달성군 공고 제2026-2626호",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01915934",
       "matchedKeywords": [
         "리모델링"
       ]
@@ -27549,7 +29293,7 @@
         "officerTel": "",
         "officerEmail": "",
         "referenceNo": "(재)화성FC-7022",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01917751",
         "productName": "2027 화성FC 뉴미디어 콘텐츠 제작 용역",
         "productDetails": "",
         "purpose": "",
@@ -27559,7 +29303,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "(재)화성FC-7022",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01917751",
       "matchedKeywords": [
         "미디어"
       ]
@@ -28889,7 +30633,7 @@
         "officerTel": "054-785-7430",
         "officerEmail": "",
         "referenceNo": "울진군의료원 공고제2026-115",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01914829",
         "productName": "[긴급]울진군의료원 건강검진센터 리모델링공사(기계설비) 관급자재(냉난방기) 구매설치",
         "productDetails": "[1^4010180601^전기히트펌프]",
         "purpose": "",
@@ -28899,7 +30643,7 @@
         "rawBusinessDivision": "물품"
       },
       "refNo": "울진군의료원 공고제2026-115",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01914829",
       "matchedKeywords": [
         "리모델링"
       ]
@@ -30512,7 +32256,7 @@
       "dminsttNm": "경기도 화성시",
       "assignBudgetAmt": 593322900,
       "bidNtceRegistDt": "2026-12-15 09:04",
-      "bidClseDt": "2026-12-21 15:00",
+      "bidClseDt": "2026-12-23 11:00",
       "deadlineBasis": "",
       "searchKeyword": "전광판",
       "region": "경기",
@@ -30540,9 +32284,9 @@
         "contractType": "수의계약",
         "noticeKind": "등록공고",
         "restrictionRegion": "",
-        "bidBeginDt": "2026-12-21 14:00",
-        "bidClseDt": "2026-12-21 15:00",
-        "openDt": "2026-12-21 16:00",
+        "bidBeginDt": "2026-12-23 10:00",
+        "bidClseDt": "2026-12-23 11:00",
+        "openDt": "2026-12-23 11:01",
         "registerDeadline": "2026-12-18 18:00",
         "opinionCloseDt": "",
         "deliveryLimitDt": "",
@@ -30624,7 +32368,7 @@
         "officerTel": "041-350-3413",
         "officerEmail": "",
         "referenceNo": "교통과-134053",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01918474",
         "productName": "당진시 지능형 교통체계(ITS) 유지관리 용역",
         "productDetails": "",
         "purpose": "",
@@ -30634,7 +32378,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "교통과-134053",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01918474",
       "matchedKeywords": [
         "ITS"
       ]
@@ -30780,7 +32524,7 @@
         "officerTel": "055-639-8106",
         "officerEmail": "",
         "referenceNo": "레져사업부-5714",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01913357",
         "productName": "2027년 오션사이드수영장 환경정비 용역",
         "productDetails": "",
         "purpose": "",
@@ -30790,7 +32534,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "레져사업부-5714",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01913357",
       "matchedKeywords": [
         "수영장"
       ]
@@ -31937,7 +33681,7 @@
         "officerTel": "031-371-1758",
         "officerEmail": "",
         "referenceNo": "문화체육팀-3942",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01914497",
         "productName": "2027년~2028년 오색문화체육센터 청소용역(장기계속계약)",
         "productDetails": "",
         "purpose": "",
@@ -31947,7 +33691,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "문화체육팀-3942",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01914497",
       "matchedKeywords": [
         "체육센터"
       ]
@@ -32782,7 +34526,7 @@
         "officerTel": "***********",
         "officerEmail": "",
         "referenceNo": "세무회계과-42725",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01917004",
         "productName": "화진포 관광커뮤니티센터 관광안내 및 전시환경 조성 제작 설치",
         "productDetails": "[1^6010989901^실물모형및전시물]",
         "purpose": "",
@@ -32792,7 +34536,7 @@
         "rawBusinessDivision": "물품"
       },
       "refNo": "세무회계과-42725",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01917004",
       "matchedKeywords": [
         "커뮤니티센터"
       ]
@@ -32850,7 +34594,7 @@
         "officerTel": "",
         "officerEmail": "",
         "referenceNo": "행정지원과-26685",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01917652",
         "productName": "정읍제일고 학교복합문화센터 건립공사 건설폐기물처리용역",
         "productDetails": "",
         "purpose": "",
@@ -32860,7 +34604,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "행정지원과-26685",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01917652",
       "matchedKeywords": [
         "문화센터",
         "건립"
@@ -34845,7 +36589,7 @@
         "officerTel": "",
         "officerEmail": "",
         "referenceNo": "행정지원과-25919",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01917603",
         "productName": "정읍제일고 학교복합문화센터 건립공사 관급자재(콘크리트파일) 구매",
         "productDetails": "[1^3010280201^콘크리트파일]",
         "purpose": "",
@@ -34855,7 +36599,7 @@
         "rawBusinessDivision": "물품"
       },
       "refNo": "행정지원과-25919",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01917603",
       "matchedKeywords": [
         "문화센터",
         "건립"
@@ -34985,7 +36729,7 @@
         "officerTel": "",
         "officerEmail": "",
         "referenceNo": "행정지원과-25719",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01917538",
         "productName": "정읍제일고 학교복합문화센터 건립 관급자재(무대장치) 제작설치",
         "productDetails": "[1^3022109901^무대장치]",
         "purpose": "",
@@ -34995,7 +36739,7 @@
         "rawBusinessDivision": "물품"
       },
       "refNo": "행정지원과-25719",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01917538",
       "matchedKeywords": [
         "문화센터",
         "건립"
@@ -35713,7 +37457,7 @@
         "officerTel": "",
         "officerEmail": "",
         "referenceNo": "홍보협력과-1007",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01917309",
         "productName": "2027년 뉴미디어 홍보 용역",
         "productDetails": "",
         "purpose": "",
@@ -35723,7 +37467,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "홍보협력과-1007",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01917309",
       "matchedKeywords": [
         "미디어"
       ]
@@ -36159,7 +37903,7 @@
         "officerTel": "031-400-6914",
         "officerEmail": "",
         "referenceNo": "C600000",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01916159",
         "productName": "[국고] 안산대학교 간호시뮬레이션센터 BLIS LED 구매",
         "productDetails": "[1^6010999901^교육훈련장비]",
         "purpose": "",
@@ -36169,7 +37913,7 @@
         "rawBusinessDivision": "물품"
       },
       "refNo": "C600000",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01916159",
       "matchedKeywords": [
         "LED"
       ]
@@ -37724,7 +39468,7 @@
         "officerTel": "031-860-4382",
         "officerEmail": "",
         "referenceNo": "행정과-49949",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01917531",
         "productName": "유양초 신설대체이전 신축공사 관급자재(태양열집열기) 구매",
         "productDetails": "[1^4010180701^태양열집열기]",
         "purpose": "",
@@ -37734,7 +39478,7 @@
         "rawBusinessDivision": "물품"
       },
       "refNo": "행정과-49949",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01917531",
       "matchedKeywords": [
         "신축"
       ]
@@ -38340,8 +40084,8 @@
         "orderYear": "",
         "orderMonth": "",
         "department": "",
-        "officerName": "정지영",
-        "officerTel": "061-659-3183",
+        "officerName": "심미연",
+        "officerTel": "061-659-3176",
         "officerEmail": "",
         "referenceNo": "여수시재무관공고 제2026-958호",
         "linkedBidNoList": "",
@@ -55317,7 +57061,7 @@
         "officerTel": "070-4056-6590",
         "officerEmail": "",
         "referenceNo": "재정복지과-27128",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01913747",
         "productName": "가칭 제2다운초등학교 신축공사 관급자재(냉난방기) 구매.설치(계속비)",
         "productDetails": "[1^4010180601^전기히트펌프]",
         "purpose": "",
@@ -55327,7 +57071,7 @@
         "rawBusinessDivision": "물품"
       },
       "refNo": "재정복지과-27128",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01913747",
       "matchedKeywords": [
         "신축"
       ]
@@ -65349,7 +67093,7 @@
         "restrictionRegion": "",
         "bidBeginDt": "2026-12-10 09:00",
         "bidClseDt": "2026-12-21 12:00",
-        "openDt": "2026-12-23 13:00",
+        "openDt": "2026-12-21 13:42",
         "registerDeadline": "2026-12-20 18:00",
         "opinionCloseDt": "",
         "deliveryLimitDt": "",
@@ -71269,7 +73013,7 @@
         "officerTel": "031-760-2777",
         "officerEmail": "",
         "referenceNo": "건설과-2801",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01917995",
         "productName": "초월 체육문화복합센터 건립사업 폐기물처리용역",
         "productDetails": "",
         "purpose": "",
@@ -71279,7 +73023,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "건설과-2801",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01917995",
       "matchedKeywords": [
         "복합센터",
         "건립"
@@ -84915,7 +86659,7 @@
         "officerTel": "055-749-3126",
         "officerEmail": "",
         "referenceNo": "진주시 문화예술과",
-        "linkedBidNoList": "R26BK01896709",
+        "linkedBidNoList": "R26BK01896709,R26BK01918372",
         "productName": "남강변 다목적 문화센터 건립공사(건축-레미콘)",
         "productDetails": "[1^3011150501^레미콘]",
         "purpose": "",
@@ -84925,7 +86669,7 @@
         "rawBusinessDivision": "물품"
       },
       "refNo": "진주시 문화예술과",
-      "linkedBidNtceNoList": "R26BK01896709",
+      "linkedBidNtceNoList": "R26BK01896709,R26BK01918372",
       "matchedKeywords": [
         "문화센터",
         "건립"
@@ -93248,7 +94992,7 @@
         "officerTel": "033-261-4734",
         "officerEmail": "",
         "referenceNo": "2026-6호",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01918211",
         "productName": "2027 춘천시민축구단 선수단 버스 운행 용역",
         "productDetails": "",
         "purpose": "",
@@ -93258,7 +95002,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "2026-6호",
-      "linkedBidNtceNoList": "",
+      "linkedBidNtceNoList": "R26BK01918211",
       "matchedKeywords": [
         "축구"
       ]
@@ -113441,7 +115185,7 @@
         "officerTel": "061-749-5685",
         "officerEmail": "",
         "referenceNo": "순천시 공고 제2026-2862호",
-        "linkedBidNoList": "R26BK01870988",
+        "linkedBidNoList": "R26BK01870988,R26BK01918360",
         "productName": "순천시 지식산업센터 건립 공사 전기 감리 용역(긴급)(PQ)",
         "productDetails": "",
         "purpose": "",
@@ -113451,7 +115195,7 @@
         "rawBusinessDivision": "기술용역"
       },
       "refNo": "순천시 공고 제2026-2862호",
-      "linkedBidNtceNoList": "R26BK01870988",
+      "linkedBidNtceNoList": "R26BK01870988,R26BK01918360",
       "matchedKeywords": [
         "건립"
       ]
@@ -126498,7 +128242,7 @@
         "officerTel": "032-420-6580",
         "officerEmail": "",
         "referenceNo": "교육시설과-12070",
-        "linkedBidNoList": "R26BK01901735",
+        "linkedBidNoList": "R26BK01901735,R26BK01917275",
         "productName": "(가칭)검단7초등학교 신축공사 폐기물 처리용역",
         "productDetails": "",
         "purpose": "",
@@ -126508,7 +128252,7 @@
         "rawBusinessDivision": "일반용역"
       },
       "refNo": "교육시설과-12070",
-      "linkedBidNtceNoList": "R26BK01901735",
+      "linkedBidNtceNoList": "R26BK01901735,R26BK01917275",
       "matchedKeywords": [
         "신축"
       ]
