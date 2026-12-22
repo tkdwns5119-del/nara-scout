@@ -319,6 +319,8 @@
     .tag.plan { background: #eef2f5; color: #46535f; }
     .tag.direct { background: var(--green-soft); color: var(--green); }
     .tag.low { background: #f3f4f6; color: var(--faint); }
+    .tag.stage-bid { background: var(--teal-soft); color: var(--teal-strong); }
+    .tag.stage-prespec { background: #f3eefb; color: #6b4a9b; }
     .tag.review-checked { background: var(--blue); color: #fff; }
     .tag.review-issue { background: var(--red); color: #fff; }
     .tag.review-done { background: var(--green); color: #fff; }
@@ -409,7 +411,22 @@
     .decision-box.restricted { background: var(--red-soft); color: #7c2620; }
     .decision-box.closed { background: #eef2f5; color: var(--muted); }
 
-    .detail-actions { margin-top: 14px; display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
+    .detail-actions { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+    .detail-actions .link-btn { grid-column: 1 / -1; }
+
+    /* 발주계획 → 사전규격 → 입찰공고 진행 단계 */
+    .stage-block { padding: 16px 18px; border-bottom: 1px solid var(--line); }
+    .stage-list { margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; list-style: none; }
+    .stage { position: relative; min-width: 0; padding: 18px 8px 0 0; font-size: 13px; line-height: 1.45; }
+    .stage::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--line); }
+    .stage:last-child::before { right: auto; width: 11px; }
+    .stage::after { content: ""; position: absolute; left: 0; top: 0; width: 12px; height: 12px; border: 2px solid var(--line); border-radius: 50%; background: #fff; }
+    .stage.done::after { border-color: var(--teal); background: var(--teal); }
+    .stage.done:not(:last-child)::before { background: var(--teal); }
+    .stage-name { font-weight: 700; }
+    .stage.pending .stage-name, .stage-note { color: var(--muted); }
+    .stage-note { font-size: 12px; font-variant-numeric: tabular-nums; }
+    .stage a { display: block; color: var(--blue); font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
 
     .detail-scroll { min-height: 0; overflow-y: auto; }
 
@@ -497,12 +514,15 @@
 
     @media (max-width: 1360px) {
       .workspace { grid-template-columns: minmax(0, 1fr) 380px; padding: 14px 16px 22px; }
+      .filter-row { grid-template-columns: minmax(170px, 1.4fr) repeat(3, minmax(86px, 1fr)) auto auto; }
+      .filter-row select { padding: 0 6px; }
+      .filter-row .btn { padding: 0 10px; }
       .view-tab { min-height: 68px; padding: 10px 12px 8px; }
       .tab-count { font-size: 21px; }
       .col-contract { width: 130px; }
     }
 
-    @media (max-width: 1100px) {
+    @media (max-width: 1180px) {
       .filter-row { grid-template-columns: minmax(200px, 1fr) repeat(3, minmax(100px, 0.6fr)); }
       .filter-row .more-filters-btn { grid-column: 1 / 2; justify-self: start; }
       .filter-row .filter-reset { grid-column: 4 / 5; justify-self: end; }
@@ -570,8 +590,6 @@
       .contract-sub { display: none; }
       .detail-head { padding: 14px; }
       .detail-title { font-size: 18px; }
-      .detail-actions { grid-template-columns: 1fr auto; }
-      .detail-actions .link-btn { grid-column: 1 / -1; }
     }
   </style>
 </head>
@@ -655,13 +673,21 @@
             <label>업무 유형
               <select id="workFilter"><option value="">전체 업무 유형</option></select>
             </label>
+            <label class="wide">진행 단계 (발주계획·사전규격)
+              <select id="stageFilter">
+                <option value="">전체 단계</option>
+                <option value="bid">입찰공고가 나온 것</option>
+                <option value="prespec">사전규격이 나온 발주계획</option>
+                <option value="none">다음 단계가 아직 없는 것</option>
+              </select>
+            </label>
             <div class="more-filters-note">품목 분류는 사업명, 품명, 세부품목, 사용 목적을 함께 보고 나눕니다.</div>
           </div>
         </div>
 
         <div class="list-meta">
           <div><strong id="resultCount" class="num">0건</strong> <span id="resultDescription">진행 중 검토 대상</span></div>
-          <div class="sort-hint">이슈 표시한 사업, 직접 연관, 마감 빠른 순으로 보여줍니다.</div>
+          <div class="sort-hint" id="sortHint">이슈 표시한 사업, 직접 연관, 마감 빠른 순으로 보여줍니다.</div>
         </div>
 
         <div class="table-wrap" id="tableWrap">
@@ -702,6 +728,7 @@
     const FIREBASE_INVALID_KEY = /[.#$\[\]\/]/;
     const REVIEW_STATUSES = ["unchecked", "checked", "issue", "done"];
     const STALE_DATA_HOURS = 18;
+    const SERVICE_STALE_DAYS = 6;
     let reviewRemoteRef = null;
     let reviewRemoteStore = {};
     let reviewRemoteApplying = false;
@@ -710,10 +737,18 @@
     let reviewMembersRef = null;
     let reviewUser = null;
     let reviewCanWrite = false;
-    const DIRECT_DISPLAY_PATTERN = /(전광판|안내전광판|교통정보판|정보표시판|미디어\s*파사드|미디어월|사이니지|digital signage|\bvms\b|\bits\b|\bbit\b|\bbis\b|버스\s*정보|버스\s*도착\s*(안내|정보)|정류(장|소)\s*(안내기|안내판|안내단말기|도착안내)|led\s*(전광판|스크린|디스플레이|display)|옥외전광)/i;
+    const DIRECT_DISPLAY_PATTERN = /(전광판|안내전광판|교통정보판|정보표시판|미디어\s*파사드|미디어월|사이니지|digital signage|\bvms\b|\bits\b|\bbit\b|\bbis\b|버스\s*정보|버스\s*도착\s*(안내|정보)|정류(장|소)\s*(안내기|안내판|안내단말기|도착안내)|led\s*(전광판|스크린|디스플레이|display|영상)|옥외전광|led\s*(광고\s*)?보드|디지털\s*옥외\s*광고|미디어\s*(큐브|보드|아트\s*월|폴)|전자\s*게시대|스코어\s*보드|5512190301|4511189301)/i;
     const BUS_INFO_PATTERN = /(\bbit\b|\bbis\b|버스\s*정보|버스\s*도착\s*(안내|정보)|정류(장|소).{0,12}(전광|안내기|안내판|안내단말|도착\s*안내|표시)|버스\s*전광)/i;
     const INDIRECT_PROJECT_PATTERN = /(문화센터|체육센터|복합센터|커뮤니티센터|건립|신축|리모델링|체육관|운동장|경기장|수영장|축구|야구|스포츠\s*(파크|타운))/i;
-    // 간접 사업 중 전광판 영업과 무관한 용역·자재. 여기에 걸리면 '연관성 낮음'으로 내려 기본 목록에서 뺀다(전체 보기에는 남음).
+    // 시설·종목 이름('체육센터', '야구부', '소셜미디어')에 걸려 따라오는 무관한 사업. 직접 연관이 아니면 모든 탭에서 뺀다.
+    const OFF_TOPIC_PATTERN = /(셔틀|버스\s*(임차|임대|운행|운송)|전세\s*버스|통근|통학|세탁|전지\s*훈련|(동계|하계|국외|해외)\s*훈련|숙식|숙박|항공권|연수\s*(용역|위탁)|급식|식자재|부식|도시락|연구|학술|기본\s*구상|타당성|(소셜|뉴)\s*미디어|\bsns\b|보고서\s*발간|기록물|방역|미화|환경\s*정비|시설\s*관리|운영\s*관리|통합\s*유지\s*관리|위탁|운영\s*(용역|대행|업체)|행사\s*대행|선수단|이사\s*[·,및]?\s*정리|액화\s*가스|\blpg\b|재해\s*예방|기술\s*지도|전기\s*안전\s*관리|히트\s*펌프|설계\s*의도\s*구현|영상\s*콘텐츠\s*기획|모니터링|oracle|\bdbms?\b)/i;
+    // 간접 사업에서 남기는 것: 전광판이 함께 들어갈 수 있는 장비·설비와 건축 설계. 여기에 없으면 뺀다.
+    const INDIRECT_LEAD_PATTERN = /(전기|통신|네트워크|영상|음향|방송|무대|전시|홍보\s*(관|시설|물)|체험|실감|안내|사인물|간판|모니터|스크린|키오스크|스코어|인테리어|설계|공모)/i;
+    // 직접·간접 키워드 어디에도 없으면서 '미디어', '디스플레이' 같은 넓은 검색어로만 걸린 사업을 남기는 조건.
+    const DISPLAY_HINT_PATTERN = /(디스플레이|display|\bled\b|모니터|스크린|영상|상황판|키오스크|미디어\s*(아트|존|센터.*(구축|장비))|옥외\s*광고|정류(장|소)|쉘터)/i;
+    // 교육기관 이름이나 '콘텐츠'가 들어 있어도 남기는 영상·미디어 공간 설치 사업.
+    const MEDIA_SPACE_PATTERN = /(미디어.{0,14}(전시|연출|공간|설치)|멀티미디어\s*강의실|빔\s*프로젝터|전동\s*스크린)/i;
+    // 간접 사업 중 전광판 영업과 무관한 용역·자재. 여기에 걸리면 '연관성 낮음'으로 내려 모든 탭에서 뺀다.
     const INDIRECT_NOISE_PATTERN = /(폐기물|석면|철거|해체|감리|건설사업관리|\bve\b|설계\s*경제성|안전\s*(진단|점검)|타당성|측량|지반\s*조사|지질\s*조사|환경\s*영향|문화재|발굴|태양광|조경|보험|청소|경비|소독|급식|감정\s*평가|매입|토지|보상|이주|분양|임대|예술품|미술작품|잔디|재활용|약품|피복|운동복|유니폼|소방|기계|항온항습|냉난방|냉방기|에어컨|실외기|공기조화|보일러|승강기|안전보건|적정성|정화조|수처리|급수|배수|방수|도장|창호|지붕|운영\s*위탁|위탁\s*운영|운영\s*대행|강사|프로그램|수강|식자재|부지|개발\s*계획|기본\s*계획|시멘트|레미콘|골재|철근|분전반|배전반|수배전|금속제\s*패널|볼라드|차량|가구)/i;
     const KEYWORD_GROUPS = [
       { id: "display_all", section: "전광판", label: "전광판 전체", pattern: /(전광판|전광표지|안내전광|문자전광|led\s*(display|디스플레이|스크린)|옥외\s*led|실내\s*led|\bvms\b)/i, exclude: /(진동감시|진동감시설비|vibration)/i },
@@ -770,6 +805,9 @@
       { id: "vms_maintenance", section: "VMS", label: "VMS 유지보수·부품", pattern: /(vms.*(유지|보수|교체|예비품|부품))/i, exclude: /(진동감시|진동감시설비|vibration)/i },
       { id: "vms_vibration", section: "VMS", label: "[비대상] 진동감시 VMS", pattern: /((진동감시|진동감시설비|vibration).*vms|vms.*(진동감시|진동감시설비|vibration))/i },
 
+      { id: "code_board", section: "품번", label: "안내전광판 (5512190301)", pattern: /5512190301/ },
+      { id: "code_video", section: "품번", label: "영상정보디스플레이장치 (4511189301)", pattern: /4511189301/ },
+
       { id: "bus_all", section: "버스정보(BIT·BIS)", label: "버스정보 전체", pattern: BUS_INFO_PATTERN },
       { id: "bus_terminal", section: "버스정보(BIT·BIS)", label: "BIT 안내단말기·정류장 전광판", pattern: /(\bbit\b|버스\s*정보\s*안내\s*(단말기|기|판)|버스\s*도착\s*(안내|정보)|정류(장|소).{0,12}(전광|안내기|안내판|안내단말|도착\s*안내|표시)|버스\s*전광)/i },
       { id: "bus_system", section: "버스정보(BIT·BIS)", label: "BIS 버스정보시스템", pattern: /(\bbis\b|버스\s*정보\s*시스템|버스\s*관제|버스정보\s*(센터|서버|플랫폼))/i },
@@ -794,7 +832,7 @@
       bids: [],
       view: "review",
       selectedId: "",
-      filters: { search: "", registered: "", service: "", business: "", contract: "", budget: "", region: "", keyword: "", work: "" },
+      filters: { search: "", registered: "", service: "", business: "", contract: "", budget: "", region: "", keyword: "", work: "", stage: "" },
       archiveMonths: [],
       loadedArchiveMonths: new Set(),
       reviews: loadReviews()
@@ -999,14 +1037,29 @@
       }
     }
 
-    async function copyReviewUid() {
-      if (!reviewUser) return;
+    // 사내 포털처럼 다른 페이지 안에 끼워진 화면에서는 브라우저가 clipboard API를 막으므로 선택 복사로 대신한다.
+    async function copyText(text, message) {
+      let copied = false;
       try {
-        await navigator.clipboard.writeText(reviewUser.uid);
-        showToast("UID를 복사했습니다. 관리자에게 전달해 주세요.");
+        await navigator.clipboard.writeText(text);
+        copied = true;
       } catch {
-        window.prompt("아래 UID를 복사해 관리자에게 전달해 주세요.", reviewUser.uid);
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.readOnly = true;
+        area.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.append(area);
+        area.select();
+        area.setSelectionRange(0, text.length);
+        try { copied = document.execCommand("copy"); } catch { copied = false; }
+        area.remove();
       }
+      showToast(copied ? message : "이 브라우저에서 복사를 막고 있습니다. 보고서 미리보기에서 직접 선택해 복사해 주세요.");
+      return copied;
+    }
+
+    function copyReviewUid() {
+      if (reviewUser) copyText(reviewUser.uid, "UID를 복사했습니다. 관리자에게 전달해 주세요.");
     }
 
     function parseDate(value) {
@@ -1031,7 +1084,8 @@
         { label: "사업명", text: safe(item.bidNtceNm, "") },
         { label: "품명", text: safe(detail.productName, "") },
         { label: "세부품목", text: safe(detail.productDetails, "") },
-        { label: "사용목적", text: safe(detail.purpose, "") }
+        { label: "사용목적", text: safe(detail.purpose, "") },
+        { label: "품번", text: (item.matchedKeywords || []).filter((term) => term.startsWith("품번 ")).join(" ") }
       ].filter((source) => source.text);
     }
 
@@ -1045,7 +1099,7 @@
         "signage_system", "signage_guidance", "signage_equipment", "signage_all",
         "its_equipment", "its_construction", "its_plan", "its_event", "its_other", "its_all",
         "media_it", "media_education", "media_art", "media_content", "media_facility", "media_event", "media_other", "media_all",
-        "display_transport", "display_video", "display_monitor", "display_research", "display_keyword_other", "display_keyword_all",
+        "code_board", "code_video", "display_transport", "display_video", "display_monitor", "display_research", "display_keyword_other", "display_keyword_all",
         "led_display", "led_control", "led_lighting", "led_research", "led_other", "led_all", "display_general", "display_all",
         "indirect_culture", "indirect_construction", "indirect_remodel", "indirect_sports"
       ];
@@ -1080,6 +1134,7 @@
     function displayScope(item) {
       const fullText = keywordSources(item).map((source) => source.text).join(" ");
       if (INDIRECT_PROJECT_PATTERN.test(fullText)) return { excluded: false, reason: "" };
+      if (DIRECT_DISPLAY_PATTERN.test(fullText)) return { excluded: false, reason: "" };
       const hasLed = /(\bled\b|\boled\b|toled|oledos)/i.test(fullText);
       if (!hasLed) return { excluded: false, reason: "" };
       const explicitDisplay = /(전광판|전광표지|안내전광|문자전광|전자게시대|사이니지|미디어\s*월|비디오\s*월|\bled\b\s*(display|디스플레이|스크린|영상시스템|상황판)|전광판.*\bled\b|\bled\b.*(제어시스템|컨트롤러|송수신카드|함체))/i;
@@ -1121,15 +1176,16 @@
     }
 
     function relevance(item) {
-      const detail = item.detailInfo || {};
-      const text = [item.bidNtceNm, detail.productName, detail.productDetails, detail.purpose].filter(Boolean).join(" ").toLowerCase();
-      const offTarget = /(조명|가로등|등기구|살균|현미경|센서|휴지통|반도체|교육|연구|부트캠프|소프트웨어|전세버스|콘텐츠 제작)/i;
+      const text = keywordSources(item).map((source) => source.text).join(" ");
+      const low = { key: "low", label: "연관성 낮음" };
+      const offTarget = /(조명|가로등|등기구|살균|현미경|센서|휴지통|반도체|교육|부트캠프|소프트웨어|콘텐츠 제작)/i;
       if (DIRECT_DISPLAY_PATTERN.test(text)) return { key: "direct", label: "직접 연관" };
+      if (OFF_TOPIC_PATTERN.test(text)) return low;
       if (INDIRECT_PROJECT_PATTERN.test(text)) {
-        return INDIRECT_NOISE_PATTERN.test(text) ? { key: "low", label: "연관성 낮음" } : { key: "check", label: "간접 사업" };
+        return INDIRECT_NOISE_PATTERN.test(text) || !INDIRECT_LEAD_PATTERN.test(text) ? low : { key: "check", label: "간접 사업" };
       }
-      if (offTarget.test(text)) return { key: "low", label: "연관성 낮음" };
-      return { key: "check", label: "연관 확인" };
+      if (MEDIA_SPACE_PATTERN.test(text)) return { key: "check", label: "연관 확인" };
+      return offTarget.test(text) || INDIRECT_NOISE_PATTERN.test(text) || !DISPLAY_HINT_PATTERN.test(text) ? low : { key: "check", label: "연관 확인" };
     }
 
     function participation(item) {
@@ -1139,6 +1195,7 @@
       if (/(수의시담|전자시담|다자간수의시담|계약대상자)/.test(methods)) {
         return { key: "restricted", label: "참여 제한", reason: "수의시담·전자시담 방식으로 지정된 대상자만 참여할 수 있습니다." };
       }
+      if (item.serviceType !== "공고" && item.stages?.bid?.[0]) return { key: "check", label: "확인 필요", reason: "입찰공고가 이미 나왔습니다. 아래 진행 단계에서 공고를 열어 참가 조건을 확인하세요." };
       if (item.serviceType === "발주계획") return { key: "check", label: "확인 필요", reason: "발주계획 단계로 참가 조건과 공고 일정이 아직 확정되지 않았습니다." };
       if (item.serviceType === "사전규격") return { key: "check", label: "확인 필요", reason: "사전규격 단계로 실제 입찰 공고와 참가 조건을 다시 확인해야 합니다." };
       const registerDeadline = parseDate(detail.registerDeadline);
@@ -1230,6 +1287,7 @@
           "5. 현장 대응 및 사후관리 조건 : 원문/첨부 확인 필요"
         ].join("\n")
       ];
+      sections.push(`- 나라장터 링크 : ${safe(item.g2bUrl, "원문/첨부 확인 필요")}`);
       if (review.note) sections.push(`- 내부 검토 메모\n\n${review.note}`);
       return sections.join("\n\n");
     }
@@ -1322,7 +1380,51 @@
       return [...map.values()];
     }
 
-    function enrich(item) {
+    // 옛 통합검색 주소(search.do)는 차세대 나라장터에서 열리지 않아 사전규격 상세 주소로 바꾼다.
+    function pageUrl(item) {
+      const no = safe(item.bidId, "").replace(/^BF-/, "");
+      return /\/search\.do/.test(item.g2bUrl) && /^R\d{2}BD\d+$/.test(no)
+        ? `https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${no}`
+        : item.g2bUrl;
+    }
+
+    function nextStage(item) {
+      return item.stages?.bid?.[0] ? "bid" : item.stages?.prespec?.[0] ? "prespec" : "";
+    }
+
+    function matchesStage(item, filter) {
+      if (!filter) return true;
+      if (item.serviceType === "공고") return false;
+      if (filter === "none") return !nextStage(item);
+      return Boolean(item.stages?.[filter]?.[0]);
+    }
+
+    function stageTag(item) {
+      const stage = nextStage(item);
+      if (!stage) return "";
+      const guess = item.stages[stage][0].basis === "이름" ? " (추정)" : "";
+      return `<span class="tag stage-${stage}">${stage === "bid" ? "공고 게시됨" : "사전규격 공개됨"}${guess}</span>`;
+    }
+
+    function stageStep(name, entries, pendingText) {
+      const entry = entries?.[0];
+      if (!entry) return `<li class="stage pending"><div class="stage-name">${name}</div><div class="stage-note">${pendingText}</div></li>`;
+      const links = entries.map((one) => `<a href="${escapeHtml(one.url)}" target="_blank" rel="noopener" title="${escapeHtml(one.title || one.no)}">${escapeHtml(one.no)}</a>`).join("");
+      const notes = [entry.date && `${reportDate(entry.date)} 등록`, entry.basis === "이름" && "사업명이 같아 추정"].filter(Boolean);
+      return `<li class="stage done"><div class="stage-name">${name}</div>${notes.map((note) => `<div class="stage-note">${escapeHtml(note)}</div>`).join("")}${links}</li>`;
+    }
+
+    function stageHtml(item) {
+      if (item.serviceType === "공고") return "";
+      const own = [{ no: safe(item.bidNtceNo, "").replace(/^(PL|BF)-/, ""), title: item.bidNtceNm, date: registrationDate(item), url: item.g2bUrl, basis: "" }];
+      const steps = item.serviceType === "발주계획"
+        ? [stageStep("발주계획", own), stageStep("사전규격", item.stages?.prespec, item.stages?.bid ? "연결된 기록 없음" : "아직 없음"), stageStep("입찰공고", item.stages?.bid, "아직 없음")]
+        : [stageStep("사전규격", own), stageStep("입찰공고", item.stages?.bid, "아직 없음")];
+      return `<section class="stage-block" aria-label="진행 단계"><h3 class="section-label">진행 단계</h3><ol class="stage-list">${steps.join("")}</ol></section>`;
+    }
+
+    function enrich(source) {
+      const item = { ...source, g2bUrl: pageUrl(source) };
       return { ...item, _active: isActive(item), _deadline: deadlineInfo(item), _relevance: relevance(item), _participation: participation(item), _keyword: classifyKeywords(item), _scope: displayScope(item) };
     }
 
@@ -1340,8 +1442,16 @@
       return "";
     }
 
+    // 관련 없는 사업은 모든 탭에서 뺀다. 이미 검토 기록을 남긴 사업은 사라지지 않게 남긴다.
+    function isHidden(item) {
+      if (item._scope.excluded) return true;
+      if (item._relevance.key !== "low") return false;
+      const review = reviewFor(item);
+      return review.status === "unchecked" && !review.note;
+    }
+
     function matchesView(item, view, includeClosed = false) {
-      if (item._scope.excluded) return false;
+      if (isHidden(item)) return false;
       if (!item._active) {
         if (!includeClosed) return false;
         if (view === "review") return item._relevance.key !== "low";
@@ -1373,6 +1483,7 @@
         .filter((item) => !state.filters.region || item.region === state.filters.region)
         .filter((item) => matchesKeywordGroup(item, state.filters.keyword))
         .filter((item) => !state.filters.work || item._keyword.works.includes(state.filters.work))
+        .filter((item) => matchesStage(item, state.filters.stage))
         .sort((a, b) => {
           const reviewRank = { issue: 0, unchecked: 1, checked: 2, done: 3 };
           const relevanceRank = { direct: 0, check: 1, low: 2 };
@@ -1409,6 +1520,8 @@
         const el = $(`[data-count="${view}"]`);
         if (el) el.textContent = baseForView(view).length;
       });
+      const hidden = state.bids.filter((item) => item._active && isHidden(item)).length;
+      $("#sortHint").textContent = `이슈, 직접 연관, 마감 빠른 순입니다. 관련 없는 사업 ${hidden}건은 뺐습니다.`;
     }
 
     function renderRows() {
@@ -1446,6 +1559,7 @@
               <div class="tag-row">
                 ${reviewTag}
                 <span class="tag ${typeClass(item.serviceType)}">${escapeHtml(serviceLabel(item.serviceType))}</span>
+                ${stageTag(item)}
                 <span class="tag ${relevanceTone(item)}">${escapeHtml(item._relevance.label)}</span>
                 <span class="tag keyword-tag ${keywordTone(item._keyword.primaryLabel)}">${escapeHtml(item._keyword.primaryLabel)}</span>
               </div>
@@ -1521,10 +1635,12 @@
           <div class="detail-actions">
             <a class="link-btn primary" href="${escapeHtml(item.g2bUrl)}" target="_blank" rel="noopener">${icon("external-link")}나라장터 원문 열기</a>
             <button class="btn copy-report-btn" id="copyReportBtn" type="button" title="보고용 정리 내용을 복사합니다">${icon("clipboard-list")}보고서 복사</button>
+            <button class="btn" id="copyLinkBtn" type="button" title="나라장터 원문 주소를 복사합니다">${icon("link")}링크 복사</button>
             <button class="btn icon-only" id="copyNoBtn" type="button" title="공고번호 복사" aria-label="공고번호 복사">${icon("copy")}</button>
           </div>
         </div>
         <div class="detail-scroll">
+          ${stageHtml(item)}
           <section class="review-block" aria-label="내 검토 상태">
             <h3 class="section-label">내 검토 상태<span class="section-hint">${reviewHint}</span></h3>
             <div class="review-tabs" role="group" aria-label="검토 상태 선택">
@@ -1606,14 +1722,9 @@
         </div>`;
 
       $("#detailClose")?.addEventListener("click", () => $("#detailPane").classList.remove("open"));
-      $("#copyNoBtn").addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(item.bidNtceNo); showToast("공고번호를 복사했습니다."); }
-        catch { showToast("공고번호 복사에 실패했습니다."); }
-      });
-      $("#copyReportBtn").addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(reportText); showToast("공고 보고용 내용을 복사했습니다."); }
-        catch { showToast("보고서 복사에 실패했습니다."); }
-      });
+      $("#copyNoBtn").addEventListener("click", () => copyText(item.bidNtceNo.replace(/^(PL|BF)-/, ""), "번호를 복사했습니다."));
+      $("#copyLinkBtn").addEventListener("click", () => copyText(item.g2bUrl, "나라장터 링크를 복사했습니다."));
+      $("#copyReportBtn").addEventListener("click", () => copyText(reportText, "공고 보고용 내용을 복사했습니다."));
       $$(".review-btn", $("#detailContent")).forEach((button) => button.addEventListener("click", () => {
         updateReview(reviewStorageKey(item), { status: button.dataset.review });
         renderRows();
@@ -1651,7 +1762,7 @@
         .filter((value) => value && value !== "사전규격"))].sort((a, b) => a.localeCompare(b, "ko"));
       const regions = [...new Set(state.bids.map((item) => item.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
       const monthCounts = new Map();
-      state.bids.filter((item) => !item._scope.excluded).forEach((item) => {
+      state.bids.filter((item) => !isHidden(item)).forEach((item) => {
         const month = registrationMonth(item);
         if (month) monthCounts.set(month, (monthCounts.get(month) || 0) + 1);
       });
@@ -1667,13 +1778,13 @@
       const keywordSections = [...new Set(visibleKeywordGroups.map((group) => group.section))];
       const keywordOptions = keywordSections.map((section) => {
         const options = visibleKeywordGroups.filter((group) => group.section === section).map((group) => {
-          const count = state.bids.filter((item) => item._active && !item._scope.excluded && matchesKeywordGroup(item, group.id)).length;
+          const count = state.bids.filter((item) => item._active && !isHidden(item) && matchesKeywordGroup(item, group.id)).length;
           return `<option value="${group.id}">${escapeHtml(group.label)} (${count})</option>`;
         }).join("");
         return `<optgroup label="${escapeHtml(section)}">${options}</optgroup>`;
       }).join("");
       const workOptions = WORK_GROUPS.map((group) => {
-        const count = state.bids.filter((item) => item._active && !item._scope.excluded && item._keyword.works.includes(group.id)).length;
+        const count = state.bids.filter((item) => item._active && !isHidden(item) && item._keyword.works.includes(group.id)).length;
         return `<option value="${group.id}">${escapeHtml(group.label)} (${count})</option>`;
       }).join("");
       $("#contractFilter").innerHTML = `<option value="">전체 계약방법</option>${contracts.map((value) => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("")}`;
@@ -1698,8 +1809,8 @@
     }
 
     // 값이 들어간 필터는 강조하고, 접힌 '필터 더보기' 안에 걸린 필터 수를 버튼에 표시한다.
-    const MORE_FILTER_KEYS = ["registered", "business", "contract", "keyword", "work"];
-    const FILTER_SELECTS = { registered: "#registeredFilter", service: "#serviceFilter", business: "#businessFilter", contract: "#contractFilter", budget: "#budgetFilter", region: "#regionFilter", keyword: "#keywordFilter", work: "#workFilter" };
+    const MORE_FILTER_KEYS = ["registered", "business", "contract", "keyword", "work", "stage"];
+    const FILTER_SELECTS = { registered: "#registeredFilter", service: "#serviceFilter", business: "#businessFilter", contract: "#contractFilter", budget: "#budgetFilter", region: "#regionFilter", keyword: "#keywordFilter", work: "#workFilter", stage: "#stageFilter" };
 
     function updateFilterIndicators() {
       Object.entries(FILTER_SELECTS).forEach(([key, selector]) => $(selector).classList.toggle("is-set", Boolean(state.filters[key])));
@@ -1714,7 +1825,7 @@
     }
 
     function resetFilters() {
-      state.filters = { search: "", registered: "", service: "", business: "", contract: "", budget: "", region: "", keyword: "", work: "" };
+      state.filters = { search: "", registered: "", service: "", business: "", contract: "", budget: "", region: "", keyword: "", work: "", stage: "" };
       $("#searchInput").value = "";
       $("#registeredFilter").value = "";
       $("#serviceFilter").value = "";
@@ -1724,6 +1835,7 @@
       $("#regionFilter").value = "";
       $("#keywordFilter").value = "";
       $("#workFilter").value = "";
+      $("#stageFilter").value = "";
       updateFilterIndicators();
       renderRows();
       showToast("검색어와 필터를 모두 지웠습니다.");
@@ -1796,6 +1908,15 @@
       window.addEventListener("keydown", (event) => { if (event.key === "Escape") $("#detailPane").classList.remove("open"); });
     }
 
+    // 건수는 그대로인데 새 등록이 며칠째 없으면 그 서비스 수집이 멈춘 것이다.
+    function stoppedServices(data) {
+      const generated = new Date(data.generatedAt).getTime();
+      return ["공고", "사전규격", "발주계획"].map((type) => {
+        const newest = state.bids.filter((item) => item.serviceType === type).map(registrationDate).sort().at(-1) || "";
+        return { label: serviceLabel(type), newest, days: newest ? (generated - new Date(`${newest}T00:00:00`).getTime()) / 86400000 : Infinity };
+      }).filter((entry) => entry.days >= SERVICE_STALE_DAYS + 1);
+    }
+
     async function loadData() {
       $("#reloadBtn").disabled = true;
       $("#syncPill").className = "sync-pill";
@@ -1817,9 +1938,10 @@
         renderDetail();
         const ageHours = (Date.now() - new Date(data.generatedAt).getTime()) / 3600000;
         const stale = !(ageHours < STALE_DATA_HOURS);
-        $("#syncPill").className = data.failedCalls > 0 ? "sync-pill error" : stale ? "sync-pill warn" : "sync-pill ok";
-        $("#syncPill").title = stale ? `마지막 수집 후 ${STALE_DATA_HOURS}시간 이상 지났습니다. GitHub Actions 실행 상태를 확인해 주세요.` : "";
-        $("#syncText").textContent = `${formatGenerated(data.generatedAt)} · ${stale ? "갱신 지연" : `${data.failedCalls || 0}건 오류`}`;
+        const stopped = stoppedServices(data);
+        $("#syncPill").className = data.failedCalls > 0 ? "sync-pill error" : stale || stopped.length ? "sync-pill warn" : "sync-pill ok";
+        $("#syncPill").title = stale ? `마지막 수집 후 ${STALE_DATA_HOURS}시간 이상 지났습니다. GitHub Actions 실행 상태를 확인해 주세요.` : stopped.map((entry) => `${entry.label}: ${entry.newest || "기록 없음"} 이후 새로 등록된 건이 없습니다.`).join("\n");
+        $("#syncText").textContent = `${formatGenerated(data.generatedAt)} · ${stale ? "갱신 지연" : stopped.length ? `${stopped.map((entry) => entry.label).join("·")} 수집 확인 필요` : `${data.failedCalls || 0}건 오류`}`;
       } catch (error) {
         console.error(error);
         $("#loadingState").hidden = false;

@@ -51,7 +51,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.run == 'true'
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     concurrency:
       group: sync-nara-bids
       cancel-in-progress: false

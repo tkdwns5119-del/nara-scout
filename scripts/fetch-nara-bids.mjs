@@ -5,7 +5,7 @@
 // - 나라장터 발주계획현황서비스 1.0
 //
 // 수집 대상: 입찰공고 + 사전규격 + 발주계획
-// 매 실행 시 최근 30일치 데이터를 수집한다. 입찰공고는 최대 7일, 다른 서비스는 최대 15일씩 조회한다.
+// 매 실행 시 최근 30일치 데이터를 수집한다. 조달청이 조회기간을 줄여(2026-11) 공고·발주계획은 최대 7일씩 조회한다.
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -43,9 +43,16 @@ const INDIRECT_KEYWORDS = {
     "리모델링": ["리모델링"],
     "체육시설": ["체육관", "운동장", "경기장", "수영장", "축구", "야구", "스포츠파크", "스포츠타운"]
 };
+// 세부품명번호로도 찾는다. 사업명에 '전광판'이 없어도 품목이 맞으면 직접 사업으로 본다.
+const PRODUCT_CODES = {
+    "5512190301": "안내전광판",
+    "4511189301": "영상정보디스플레이장치"
+};
+const PRODUCT_TERMS = Object.keys(PRODUCT_CODES).map(code => `품번 ${code}`);
 // '디지털 전광판' 같은 변형 검색어는 결과가 '전광판' 검색 결과에 모두 포함되므로 따로 호출하지 않는다.
 const SEARCH_TERMS = [
     ...BASE_KEYWORDS,
+    ...PRODUCT_TERMS,
     ...Object.values(INDIRECT_KEYWORDS).flat()
 ];
 
@@ -54,6 +61,7 @@ const KEYWORD_CATEGORY = {
     "미디어/파사드 계열": ["미디어", "파사드"],
     "ITS/VMS 계열": ["ITS", "VMS"],
     "버스정보(BIT/BIS) 계열": ["BIT", "BIS", "버스정보", "정류장"],
+    "품번 지정 품목": PRODUCT_TERMS,
     "전광판 외 간접 사업/문화시설": INDIRECT_KEYWORDS["문화시설"],
     "전광판 외 간접 사업/건립": INDIRECT_KEYWORDS["건립"],
     "전광판 외 간접 사업/리모델링": INDIRECT_KEYWORDS["리모델링"],
@@ -71,6 +79,7 @@ const DATA_SOURCES = [
         keyType: "BID",
         url: "https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoThngPPSSrch",
         keywordParam: "bidNtceNm",
+        productCodeParam: "dtilPrdctClsfcNo",
         dateMode: "datetimeWithDiv",
         mapType: "bid"
     },
@@ -80,6 +89,7 @@ const DATA_SOURCES = [
         keyType: "BID",
         url: "https://apis.data.go.kr/1230000/ad/BidPublicInfoService/getBidPblancListInfoServcPPSSrch",
         keywordParam: "bidNtceNm",
+        productCodeParam: "dtilPrdctClsfcNo",
         dateMode: "datetimeWithDiv",
         mapType: "bid"
     },
@@ -89,6 +99,7 @@ const DATA_SOURCES = [
         keyType: "PRESPEC",
         url: "https://apis.data.go.kr/1230000/ao/HrcspSsstndrdInfoService/getPublicPrcureThngInfoThngPPSSrch",
         keywordParam: "prdctClsfcNoNm",
+        productCodeParam: "dtilPrdctClsfcNo",
         dateMode: "datetimeWithDiv",
         mapType: "prespec",
         localKeywordFilter: true
@@ -99,6 +110,7 @@ const DATA_SOURCES = [
         keyType: "PRESPEC",
         url: "https://apis.data.go.kr/1230000/ao/HrcspSsstndrdInfoService/getPublicPrcureThngInfoServcPPSSrch",
         keywordParam: "prdctClsfcNoNm",
+        productCodeParam: "dtilPrdctClsfcNo",
         dateMode: "datetimeWithDiv",
         mapType: "prespec",
         localKeywordFilter: true
@@ -109,6 +121,7 @@ const DATA_SOURCES = [
         keyType: "PLAN",
         url: "https://apis.data.go.kr/1230000/ao/OrderPlanSttusService/getOrderPlanSttusListThngPPSSrch",
         keywordParam: "bizNm",
+        productCodeParam: "dtilPrdctClsfcNo",
         dateMode: "planYmAndPostDate",
         mapType: "plan",
         localKeywordFilter: true
@@ -133,9 +146,23 @@ const FETCH_MODE = String(process.env.NARA_FETCH_MODE || 'auto').toLowerCase();
 const PLAN_LOOKAHEAD_MONTHS = 6;
 const CHUNK_DAYS = 15;
 const BID_CHUNK_DAYS = 7;
+// 발주계획 API가 한 번에 받아 주는 기간. 제한값이 문서에 없어 넓은 것부터 시험해 처음 통과한 설정을 쓴다.
+// postDays: 게시일 범위(일), months: 발주월 범위(개월, 시작월 포함)
+const PLAN_WINDOWS = [
+    { postDays: 7, months: PLAN_LOOKAHEAD_MONTHS + 1 },
+    { postDays: 7, months: 3 },
+    { postDays: 7, months: 1 },
+    { postDays: 1, months: 1 }
+];
+// 발주계획 수집이 끊겼다 복구되면 마지막으로 받은 게시일부터 다시 받는다(최대 일수).
+const PLAN_CATCH_UP_MAX_DAYS = 45;
+// 품번 조회 결과가 이보다 많으면 API가 품번 조건을 무시한 것으로 보고 쓰지 않는다.
+const PRODUCT_CODE_MAX_RESULTS = 300;
+// 서비스별 최신 등록일이 이만큼 지나도록 그대로면 수집이 멈춘 것으로 보고 경고한다.
+const SERVICE_STALE_DAYS = 6;
 const HISTORY_RETENTION_MONTHS = 12;
 const NUM_OF_ROWS = 100;
-const REQUEST_DELAY_MS = 1000;
+const REQUEST_DELAY_MS = Number(process.env.NARA_REQUEST_DELAY_MS || 500);
 const PAGE_DELAY_MS = 500;
 const REQUEST_TIMEOUT_MS = Number(process.env.NARA_REQUEST_TIMEOUT_MS || 30000);
 const RETRY_COUNT = Number(process.env.NARA_RETRY_COUNT || 3);
@@ -317,14 +344,26 @@ function extractTotalCount(json) {
     );
 }
 
-function checkApiHeader(json) {
+// 조달청 오류는 {"nkoneps.com.response.ResponseError": {"header": {...}}}처럼 다른 이름 아래 온다.
+function findApiHeader(json) {
     const header = json?.response?.header ?? json?.header;
-    if (!header) return null;
+    if (header) return header;
+    return Object.values(json || {}).find(value => value && typeof value === 'object' && value.header)?.header ?? null;
+}
+
+function checkApiHeader(json) {
+    const header = findApiHeader(json);
+    if (!header) {
+        // 오류인지 알 수 없는 응답을 '0건 성공'으로 넘기면 수집이 멈춘 것을 놓친다.
+        const known = json?.response?.body !== undefined || json?.items !== undefined;
+        return known ? null : `알 수 없는 응답 형식: ${bodyPreview(JSON.stringify(json), 200)}`;
+    }
 
     const resultCode = String(header.resultCode ?? header.resultCd ?? '');
     const resultMsg = String(header.resultMsg ?? header.resultMessage ?? header.resultMsgKo ?? '');
 
-    if (resultCode && !['00', '0', 'NORMAL_CODE'].includes(resultCode)) {
+    // 03은 '데이터 없음'이라 오류가 아니다.
+    if (resultCode && !['00', '0', '03', 'NORMAL_CODE'].includes(resultCode)) {
         return `API 오류 ${resultCode}: ${resultMsg || '상세 메시지 없음'}`;
     }
 
@@ -405,6 +444,20 @@ function itemContainsKeyword(item, term) {
     return text.includes(base);
 }
 
+function productCodeOf(term) {
+    return /^품번 (\d{10})$/.exec(String(term || ''))?.[1] || '';
+}
+
+function termsFor(source) {
+    return SEARCH_TERMS.filter(term => !productCodeOf(term) || source.productCodeParam);
+}
+
+// 품번으로 찾은 사전규격은 품목 목록에 그 품번이 실제로 있는지 확인한다. 목록이 없으면 API 결과를 믿는다.
+function itemMatchesProductCode(item, code) {
+    const list = String(item.prdctDtlList || '');
+    return !list || list.includes(code);
+}
+
 function buildUrl(source, keyword, dateRange, pageNo) {
     const url = new URL(source.url);
     const apiKey = API_KEYS[source.keyType] || API_KEYS.BID;
@@ -427,7 +480,10 @@ function buildUrl(source, keyword, dateRange, pageNo) {
         url.searchParams.set('inqryEndDt', dateRange.end);
     }
 
-    if (source.keywordParam) {
+    const productCode = productCodeOf(keyword);
+    if (productCode) {
+        url.searchParams.set(source.productCodeParam, productCode);
+    } else if (source.keywordParam && keyword) {
         url.searchParams.set(source.keywordParam, keyword);
     }
 
@@ -479,13 +535,21 @@ async function fetchPage(source, keyword, dateRange, pageNo) {
 
         let items = extractItems(json);
 
-        if (source.localKeywordFilter) {
+        const totalCount = extractTotalCount(json);
+        const productCode = productCodeOf(keyword);
+
+        if (productCode) {
+            if (totalCount > PRODUCT_CODE_MAX_RESULTS) {
+                return { items: [], totalCount: 0, error: `품번 ${productCode} 조건이 무시된 것으로 보임 (${totalCount}건)` };
+            }
+            items = items.filter(item => itemMatchesProductCode(item, productCode));
+        } else if (source.localKeywordFilter && keyword) {
             items = items.filter(item => itemContainsKeyword(item, keyword));
         }
 
         return {
             items,
-            totalCount: extractTotalCount(json),
+            totalCount,
             error: null
         };
     } finally {
@@ -592,10 +656,13 @@ function buildPrespecUrl(i, id) {
         return directPage;
     }
 
-    const query = id || pick(i, ['refNo', 'bfSpecRgstNo', 'bfSpecRegNo', 'prdctClsfcNoNm', 'purchsObjNm']);
-    return query
-        ? `https://www.g2b.go.kr/search.do?category=TGONG&kwd=${encodeURIComponent(query)}`
-        : 'https://www.g2b.go.kr/';
+    return prespecPageUrl(id) || 'https://www.g2b.go.kr/';
+}
+
+// 옛 통합검색 주소(search.do)는 차세대 나라장터에서 열리지 않는다.
+function prespecPageUrl(id) {
+    const no = String(id || '').replace(/^BF-/, '');
+    return /^R\d{2}BD\d+$/.test(no) ? `https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=${no}` : '';
 }
 
 
@@ -606,9 +673,8 @@ function buildPlanUrl(i, id) {
         return directPage;
     }
 
-    const query = id || pick(i, ['orderPlanUntyNo', 'bizNm', 'bsnsNm', 'orderPlanNm']);
-    return query
-        ? `https://www.g2b.go.kr/search.do?category=TPLAN&kwd=${encodeURIComponent(query)}`
+    return /^R\d{2}DD\d+$/.test(id)
+        ? `https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=${id}`
         : 'https://www.g2b.go.kr/';
 }
 
@@ -854,7 +920,8 @@ function mapPrespecRecord(i, source, term) {
         documentUrls: collectDocumentUrls(i),
         detailInfo: buildDetailInfo(i, source),
         refNo,
-        linkedBidNtceNoList: pick(i, ['bidNtceNoList'])
+        linkedBidNtceNoList: pick(i, ['bidNtceNoList']),
+        linkedPlanNo: pick(i, ['orderPlanUntyNo', 'orderPlanNo'])
     };
 }
 
@@ -969,6 +1036,9 @@ function collapseRecords(records) {
 function normalizeStoredRecord(bid) {
     if (bid.serviceType === '발주계획') return bid;
     const normalized = { ...bid, region: regionFrom(bid.dminsttNm, bid.bidNtceNm, bid.ntceInsttNm) };
+    if (bid.serviceType === '사전규격' && String(bid.g2bUrl).includes('/search.do')) {
+        normalized.g2bUrl = prespecPageUrl(bid.bidId) || bid.g2bUrl;
+    }
     if (bid.detailInfo && bid.serviceType === '사전규격') {
         normalized.bidClseDt = bid.detailInfo.opinionCloseDt || '';
     } else if (bid.detailInfo) {
@@ -989,6 +1059,128 @@ function isUpcomingPlan(bid, currentYm) {
     if (bid.serviceType !== '발주계획') return false;
     const month = String(bid.bidClseDt || '').slice(0, 7);
     return /^\d{4}-\d{2}$/.test(month) && month >= currentYm;
+}
+
+function newestRegistration(bids, serviceType) {
+    return bids.reduce((latest, bid) => {
+        const date = bid.serviceType === serviceType ? String(bid.bidNtceRegistDt || '').slice(0, 10) : '';
+        return /^\d{4}-\d{2}-\d{2}$/.test(date) && date > latest ? date : latest;
+    }, '');
+}
+
+// 넓은 설정부터 검색어 없이 한 번씩 불러 본다. 전국 발주계획이 0건일 수는 없으므로 0건도 거부로 본다.
+async function probePlanWindow(source, now, log) {
+    for (const window of PLAN_WINDOWS) {
+        const range = {
+            bgn: formatG2BDate(addDays(now, -window.postDays)) + '0000',
+            end: formatG2BDate(addDays(now, -1)) + '2359',
+            bgnYm: formatYm(now),
+            endYm: formatYm(addMonths(now, window.months - 1))
+        };
+        const label = `게시 ${window.postDays}일·발주월 ${window.months}개월`;
+        try {
+            const result = await fetchPageWithRetry(source, '', range, 1);
+            if (!result.error && result.totalCount > 0) {
+                log(`발주계획 조회기간 확인: ${label} 사용 (${result.totalCount}건 응답)`);
+                return window;
+            }
+            log(`발주계획 조회기간 거부: ${label} — ${result.error || '0건 응답'}`);
+        } catch (e) {
+            log(`발주계획 조회기간 거부: ${label} — ${describeRequestError(e)}`);
+        }
+        await sleep(REQUEST_DELAY_MS);
+    }
+    return null;
+}
+
+// 게시한 달에 발주하는 계획이 대부분이라, 한 번에 한 달만 되면 게시월만 훑고
+// 다음 달은 전체 수집 때 직접 키워드만 추가로 본다(호출 한도 절약).
+function planMonthRanges(chunk, window, { direct, full }) {
+    const from = chunk.startDate;
+    if (window.months > 1) {
+        return [{ bgnYm: formatYm(from), endYm: formatYm(addMonths(from, window.months - 1)) }];
+    }
+    const last = formatYm(addMonths(chunk.endDate, direct && full ? 1 : 0));
+    const ranges = [];
+    for (let step = 0; formatYm(addMonths(from, step)) <= last; step++) {
+        const ym = formatYm(addMonths(from, step));
+        ranges.push({ bgnYm: ym, endYm: ym });
+    }
+    return ranges;
+}
+
+function bidNosIn(text) {
+    return [...new Set(String(text || '').match(/R\d{2}BK\d+/g) || [])];
+}
+
+function stageNameKey(bid) {
+    const clean = (text) => String(text || '').toLowerCase()
+        .replace(/긴급|재공고|정정|변경/g, '')
+        .replace(/[^0-9a-z가-힣]/g, '');
+    const title = clean(bid.bidNtceNm);
+    return title.length >= 8 ? `${clean(bid.dminsttNm || bid.ntceInsttNm)}|${title}` : '';
+}
+
+// 발주계획·사전규격이 다음 단계(사전규격·입찰공고)로 넘어갔는지 붙인다.
+// 나라장터가 준 번호로 잇고(basis '번호'), 번호가 없으면 기관과 사업명이 같을 때만 추정한다(basis '이름').
+function attachStages(records, pool) {
+    const bidByNo = new Map();
+    const prespecsByBidNo = new Map();
+    const prespecsByPlanNo = new Map();
+    const byName = { '공고': new Map(), '사전규격': new Map() };
+    const add = (map, key, value) => {
+        if (!key) return;
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(value);
+    };
+    for (const bid of pool) {
+        if (bid.serviceType === '공고') bidByNo.set(bid.bidNtceNo, bid);
+        if (bid.serviceType === '사전규격') {
+            bidNosIn(bid.linkedBidNtceNoList).forEach(no => add(prespecsByBidNo, no, bid));
+            add(prespecsByPlanNo, bid.linkedPlanNo, bid);
+        }
+        if (byName[bid.serviceType]) add(byName[bid.serviceType], stageNameKey(bid), bid);
+    }
+
+    const day = (bid) => String(bid.bidNtceRegistDt || '').slice(0, 10);
+    const entry = (bid, basis) => ({
+        no: String(bid.bidNtceNo).replace(/^BF-/, ''),
+        title: bid.bidNtceNm,
+        date: day(bid),
+        closeDt: bid.bidClseDt || '',
+        url: bid.g2bUrl,
+        basis
+    });
+    const newestFirst = (list) => [...new Map(list.map(bid => [bid.bidId, bid])).values()]
+        .sort((a, b) => day(b).localeCompare(day(a)));
+    const sameName = (record, type) => newestFirst(byName[type].get(stageNameKey(record)) || [])
+        .filter(bid => bid.bidId !== record.bidId && day(bid) >= day(record))
+        .map(bid => entry(bid, '이름'));
+
+    return records.map((record) => {
+        if (record.serviceType === '공고') return record;
+        const isPlan = record.serviceType === '발주계획';
+        const nos = bidNosIn(isPlan ? record.detailInfo?.linkedBidNoList : record.linkedBidNtceNoList);
+        let bids = nos.map(no => bidByNo.has(no) ? entry(bidByNo.get(no), '번호') : {
+            no, title: '', date: '', closeDt: '', url: buildG2bBidUrl({}, no, '000'), basis: '번호'
+        }).sort((a, b) => b.date.localeCompare(a.date));
+        if (bids.length === 0) bids = sameName(record, '공고');
+
+        const stages = {};
+        if (isPlan) {
+            const planNo = String(record.bidId).replace(/^PL-/, '');
+            const linked = newestFirst([
+                ...(prespecsByPlanNo.get(planNo) || []),
+                ...nos.flatMap(no => prespecsByBidNo.get(no) || [])
+            ]).map(bid => entry(bid, '번호'));
+            const prespecs = linked.length > 0 ? linked : sameName(record, '사전규격');
+            if (prespecs.length > 0) stages.prespec = prespecs.slice(0, 3);
+        }
+        if (bids.length > 0) stages.bid = bids.slice(0, 3);
+
+        const { stages: _old, ...rest } = record;
+        return Object.keys(stages).length > 0 ? { ...rest, stages } : rest;
+    });
 }
 
 async function loadPreviousOutput(filePath) {
@@ -1017,6 +1209,13 @@ async function loadArchiveBids(filePath) {
         if (error?.code !== 'ENOENT') console.warn(`[WARN] 월별 보관 데이터 읽기 실패: ${error.message}`);
         return [];
     }
+}
+
+async function loadAllArchiveBids() {
+    const archiveDir = path.join('data', 'archive');
+    const names = (await fs.readdir(archiveDir).catch(() => [])).filter((name) => /^\d{4}-\d{2}\.json$/.test(name));
+    const lists = await Promise.all(names.map((name) => loadArchiveBids(path.join(archiveDir, name))));
+    return lists.flat();
 }
 
 async function updateMonthlyArchives(bids, generatedAt) {
@@ -1081,17 +1280,21 @@ async function main() {
     const fetchStart = getKstDate();
     fetchStart.setDate(now.getDate() - (fetchDays - 1));
     const currentYm = `${formatYm(now).slice(0, 4)}-${formatYm(now).slice(4)}`;
-    const planLookahead = { enabled: true, endYm: formatYm(addMonths(now, PLAN_LOOKAHEAD_MONTHS)) };
+
+    // 발주계획은 마지막으로 받은 게시일부터 빈틈없이 이어 받는다.
+    const newestPlan = newestRegistration(previous?.bids || [], '발주계획');
+    const planLimit = addDays(now, -(PLAN_CATCH_UP_MAX_DAYS - 1));
+    const planResume = newestPlan ? new Date(`${newestPlan}T00:00:00`) : fetchStart;
+    let planStart = planResume < fetchStart ? planResume : fetchStart;
+    if (planStart < planLimit) planStart = planLimit;
 
     const dateRanges = makeDateRanges(fetchStart, now, CHUNK_DAYS);
     const bidDateRanges = makeDateRanges(fetchStart, now, BID_CHUNK_DAYS);
 
     console.log(`[INFO] 수집 모드: ${fetchMode} (${fetchDays}일, 요청값 ${FETCH_MODE})`);
     console.log(`[INFO] 수집 범위: ${formatG2BDate(fetchStart)}0000 ~ ${formatG2BDate(now)}2359 / 데이터셋 ${formatG2BDate(past)} 이후`);
-    console.log(`[INFO] 발주계획 발주월 선행 조회: ~${planLookahead.endYm}`);
+    console.log(`[INFO] 발주계획 게시일: ${formatG2BDate(planStart)} 이후 (마지막으로 받은 게시일 ${newestPlan || '없음'})`);
     console.log(`[INFO] 날짜 분할: 공고 ${bidDateRanges.length}개 (${BID_CHUNK_DAYS}일), 기타 ${dateRanges.length}개 (${CHUNK_DAYS}일)`);
-    const baseCalls = DATA_SOURCES.reduce((sum, source) => sum + (source.keyType === "BID" ? bidDateRanges.length : dateRanges.length), 0) * SEARCH_TERMS.length;
-    console.log(`[INFO] 기본 호출: ${baseCalls}개`);
     console.log(`[INFO] 최대 페이지: 검색어/데이터소스/날짜구간당 ${MAX_PAGES_PER_QUERY}페이지`);
     console.log(`[INFO] 요청 간격: ${REQUEST_DELAY_MS}ms, 타임아웃: ${REQUEST_TIMEOUT_MS}ms, 재시도: ${RETRY_COUNT}회`);
     console.log(`[INFO] 활성 데이터소스: ${DATA_SOURCES.map(s => `${s.serviceType}/${s.businessType}`).join(', ')}`);
@@ -1104,10 +1307,44 @@ async function main() {
     let attemptedCount = 0;
     let consecutiveConnectivityFailures = 0;
     let bidTruncated = false;
+    const health = Object.fromEntries(Object.keys(initServiceStats()).map(type => [type, { attempted: 0, success: 0 }]));
+
+    let planWindow = null;
+    const planSource = DATA_SOURCES.find(source => source.keyType === 'PLAN');
+    if (API_KEYS.PLAN) {
+        const probeLog = [];
+        planWindow = await probePlanWindow(planSource, now, (line) => {
+            probeLog.push(line);
+            console.log(`[INFO] ${line}`);
+        });
+        if (!planWindow) {
+            warnings.push(`발주계획을 받지 못해 이전 데이터를 유지합니다. ${probeLog.at(-1) || ''}`);
+        }
+    }
+    // 하루씩만 되면 호출이 너무 많아지므로 최근 며칠만 받는다.
+    const planRanges = !planWindow ? [] : makeDateRanges(
+        planWindow.postDays === 1 ? addDays(now, -(INCREMENTAL_DAYS - 1)) : planStart, now, planWindow.postDays
+    );
+
+    // 데이터소스 하나에서 부를 조회 묶음: 날짜구간(발주계획은 발주월까지)마다 검색어 목록
+    const batchesFor = (source) => {
+        const terms = termsFor(source);
+        if (source.keyType !== 'PLAN') {
+            return (source.keyType === 'BID' ? bidDateRanges : dateRanges).map(range => ({ range, jobs: terms.map(term => ({ term, range })) }));
+        }
+        return planRanges.map(range => ({
+            range,
+            jobs: terms.flatMap(term => planMonthRanges(range, planWindow, {
+                direct: BASE_KEYWORDS.includes(term) || PRODUCT_TERMS.includes(term),
+                full: fetchMode === 'full'
+            }).map(months => ({ term, range: { ...range, ...months } })))
+        }));
+    };
+    console.log(`[INFO] 기본 호출: ${DATA_SOURCES.map(batchesFor).flat().reduce((sum, batch) => sum + batch.jobs.length, 0)}개`);
 
     for (const source of DATA_SOURCES) {
-        for (const dateRange of source.keyType === "BID" ? bidDateRanges : dateRanges) {
-            console.log(`[INFO] ${source.serviceType}/${source.businessType}: ${dateRange.bgn} ~ ${dateRange.end}`);
+        for (const batch of batchesFor(source)) {
+            console.log(`[INFO] ${source.serviceType}/${source.businessType}: ${batch.range.bgn} ~ ${batch.range.end}`);
             if (!API_KEYS[source.keyType]) {
                 const msg = `${source.keyType} 인증키 없음`;
                 errors.push(`[${source.serviceType}/${source.businessType}] ${msg}`);
@@ -1115,22 +1352,11 @@ async function main() {
                 continue;
             }
 
-            for (const term of SEARCH_TERMS) {
+            for (const { term, range: dateRange } of batch.jobs) {
                 attemptedCount++;
+                health[source.serviceType].attempted++;
                 try {
-                    let result;
-                    if (source.dateMode === 'planYmAndPostDate' && planLookahead.enabled) {
-                        result = await fetchOne(source, term, { ...dateRange, endYm: planLookahead.endYm });
-                        if (result.error) {
-                            // API가 넓힌 발주월 범위를 거부하면 이번 실행은 기존 범위로 되돌린다.
-                            planLookahead.enabled = false;
-                            warnings.push(`발주계획 ${PLAN_LOOKAHEAD_MONTHS}개월 선행 조회 실패, 기존 범위로 전환: ${result.error}`);
-                            console.log(`  - WARN 발주계획 선행 조회 실패 → 기존 범위로 재시도 — ${result.error}`);
-                            result = await fetchOne(source, term, dateRange);
-                        }
-                    } else {
-                        result = await fetchOne(source, term, dateRange);
-                    }
+                    const result = await fetchOne(source, term, dateRange);
 
                     if (result.truncated) {
                         if (source.keyType === 'BID') bidTruncated = true;
@@ -1143,6 +1369,7 @@ async function main() {
                         console.log(`  - FAIL ${source.serviceType} / ${source.businessType} / "${term}" — ${result.error}`);
                     } else {
                         successCount++;
+                        health[source.serviceType].success++;
                         consecutiveConnectivityFailures = 0;
                         console.log(`  - OK   ${source.serviceType} / ${source.businessType} / "${term}" — ${result.items.length}건 / totalCount ${result.totalCount}`);
 
@@ -1174,13 +1401,14 @@ async function main() {
         }
     }
 
-    const successRatio = attemptedCount > 0 ? successCount / attemptedCount : 0;
+    // 서비스마다 따로 본다. 공고가 막히면 전체를 중단하고, 나머지는 그 서비스만 이전 데이터를 유지한다.
+    const isHealthy = (type) => health[type].attempted > 0 && health[type].success / health[type].attempted >= MIN_SUCCESS_RATIO;
 
-    if (successCount === 0 || successRatio < MIN_SUCCESS_RATIO) {
+    if (!isHealthy('공고')) {
         console.error('');
         console.error(
-            `[ERROR] API success ratio is below the safety threshold: ${successCount}/${attemptedCount} ` +
-            `(${(successRatio * 100).toFixed(1)}%, required ${(MIN_SUCCESS_RATIO * 100).toFixed(0)}%).`
+            `[ERROR] 입찰공고 성공률이 기준 미만: ${health['공고'].success}/${health['공고'].attempted} ` +
+            `(required ${(MIN_SUCCESS_RATIO * 100).toFixed(0)}%), 전체 ${successCount}/${attemptedCount}.`
         );
         console.error('[ERROR] Keeping the previous data/bids.json instead of publishing partial data.');
         console.error('[ERROR] 상위 오류 목록:');
@@ -1188,6 +1416,11 @@ async function main() {
             console.error(`  - ${err}`);
         }
         process.exit(1);
+    }
+    for (const type of ['사전규격', '발주계획']) {
+        if (health[type].attempted > 0 && !isHealthy(type)) {
+            warnings.push(`${type} 조회 성공률이 낮아(${health[type].success}/${health[type].attempted}) 이전 데이터를 유지합니다.`);
+        }
     }
 
     const windowStart = formatIsoDate(past);
@@ -1210,12 +1443,22 @@ async function main() {
     // 전체 갱신에서도 기존 공고를 30일 범위 안에서 유지하고 최신 조회 결과를 우선 병합한다.
     const carried = (previous?.bids || [])
         .map(normalizeStoredRecord)
-        .filter((bid) => fetchMode === 'incremental' || isBid(bid) || isUpcomingPlan(bid, currentYm));
-    const unique = sortByRegistration(
-        collapseRecords([...carried, ...allBids])
-            .filter((bid) => inWindow(bid) || isUpcomingPlan(bid, currentYm))
-    );
+        .filter((bid) => fetchMode === 'incremental' || isBid(bid) || isUpcomingPlan(bid, currentYm) || !isHealthy(bid.serviceType));
+    const collapsed = collapseRecords([...carried, ...allBids]);
+    const stagePool = collapseRecords([...(await loadAllArchiveBids()).map(normalizeStoredRecord), ...collapsed]);
+    const staged = attachStages(collapsed, stagePool);
+    const unique = sortByRegistration(staged.filter((bid) => inWindow(bid) || isUpcomingPlan(bid, currentYm)));
     console.log(`[INFO] 이전 데이터 이월: ${carried.length}건 → 최종 ${unique.length}건`);
+
+    // 건수가 있어도 새 등록이 며칠째 없으면 조용히 멈춘 것이다.
+    const newestByService = {};
+    for (const type of Object.keys(initServiceStats())) {
+        newestByService[type] = newestRegistration(unique, type);
+        const idleDays = newestByService[type] ? Math.round((new Date(`${windowEnd}T00:00:00`) - new Date(`${newestByService[type]}T00:00:00`)) / 86400000) : Infinity;
+        if (idleDays >= SERVICE_STALE_DAYS) {
+            warnings.unshift(`${type}이(가) ${newestByService[type] || '기록 없음'} 이후 새로 들어오지 않았습니다. API 제한이나 오류를 확인하세요.`);
+        }
+    }
 
     const categoryStats = {};
     for (const cat of Object.keys(KEYWORD_CATEGORY)) {
@@ -1240,7 +1483,8 @@ async function main() {
     }
 
     const generatedAt = new Date().toISOString();
-    const archiveMonths = await updateMonthlyArchives(unique, generatedAt);
+    // 다시 이어 받은 30일 이전 발주계획도 월별 보관에는 남긴다.
+    const archiveMonths = await updateMonthlyArchives(staged.filter((bid) => bid.serviceType === '발주계획' || unique.includes(bid)), generatedAt);
     const output = {
         generatedAt,
         timezone: 'Asia/Seoul',
@@ -1249,7 +1493,8 @@ async function main() {
         lastFullRefreshAt: fetchMode === 'full' ? generatedAt : previous?.lastFullRefreshAt || '',
         lastCompleteBidRefreshAt: completeBidRefresh ? generatedAt : previous?.lastCompleteBidRefreshAt || '',
         bidChunkDays: BID_CHUNK_DAYS,
-        planLookaheadEndYm: planLookahead.enabled ? planLookahead.endYm : '',
+        planWindow,
+        newestByService,
         rangeDays: DAYS_TO_FETCH,
         chunkDays: CHUNK_DAYS,
         historyRetentionMonths: HISTORY_RETENTION_MONTHS,
@@ -1288,7 +1533,7 @@ async function main() {
         console.log('[WARN] 일부 호출 실패 있음. data/bids.json의 errors 필드 확인 필요.');
     }
     if (warnings.length > 0) {
-        console.log(`[WARN] 경고 ${warnings.length}건 (페이지 상한 잘림·발주계획 선행 조회 전환 등). data/bids.json의 warnings 필드 확인 필요.`);
+        console.log(`[WARN] 경고 ${warnings.length}건 (페이지 상한 잘림·서비스 수집 중단 등). data/bids.json의 warnings 필드 확인 필요.`);
     }
 }
 
