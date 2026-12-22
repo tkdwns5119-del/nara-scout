@@ -1109,8 +1109,9 @@ function planMonthRanges(chunk, window, { direct, full }) {
     return ranges;
 }
 
+// 발주계획 API는 공고번호 뒤에 차수 3자리를 붙여 준다(R26BK01919766000). 번호 8자리까지만 쓴다.
 function bidNosIn(text) {
-    return [...new Set(String(text || '').match(/R\d{2}BK\d+/g) || [])];
+    return [...new Set(String(text || '').match(/R\d{2}BK\d{8}/g) || [])];
 }
 
 function stageNameKey(bid) {

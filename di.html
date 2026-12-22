@@ -1068,7 +1068,19 @@
       return Number.isNaN(parsed.getTime()) ? null : parsed;
     }
 
+    function isPast(value) {
+      const date = parseDate(value);
+      return Boolean(date) && date.getTime() < Date.now();
+    }
+
+    // 번호로 연결된 공고가 모두 마감된 발주계획·사전규격은 끝난 사업이다. 이름으로 추정한 연결은 틀릴 수 있어 쓰지 않는다.
+    function isBidOver(item) {
+      const bids = item.serviceType === "공고" ? [] : item.stages?.bid || [];
+      return bids.length > 0 && bids.every((bid) => bid.basis === "번호" && isPast(bid.closeDt));
+    }
+
     function isActive(item) {
+      if (isBidOver(item)) return false;
       if (item.serviceType === "발주계획") {
         const month = safe(item.bidClseDt, `${item.orderYear || ""}-${item.orderMnth || item.detailInfo?.orderMonth || ""}`);
         const currentMonth = new Date().toLocaleDateString("sv-SE", { year: "numeric", month: "2-digit" }).slice(0, 7);
@@ -1410,7 +1422,7 @@
       const entry = entries?.[0];
       if (!entry) return `<li class="stage pending"><div class="stage-name">${name}</div><div class="stage-note">${pendingText}</div></li>`;
       const links = entries.map((one) => `<a href="${escapeHtml(one.url)}" target="_blank" rel="noopener" title="${escapeHtml(one.title || one.no)}">${escapeHtml(one.no)}</a>`).join("");
-      const notes = [entry.date && `${reportDate(entry.date)} 등록`, entry.basis === "이름" && "사업명이 같아 추정"].filter(Boolean);
+      const notes = [entry.date && `${reportDate(entry.date)} 등록`, name === "입찰공고" && isPast(entry.closeDt) && "입찰 마감", entry.basis === "이름" && "사업명이 같아 추정"].filter(Boolean);
       return `<li class="stage done"><div class="stage-name">${name}</div>${notes.map((note) => `<div class="stage-note">${escapeHtml(note)}</div>`).join("")}${links}</li>`;
     }
 
