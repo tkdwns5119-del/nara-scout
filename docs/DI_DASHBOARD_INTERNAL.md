@@ -42,6 +42,7 @@ DI영업지원 대시보드 UI
 ├─ .github/
 │  └─ workflows/
 │     ├─ fetch-bids.yml
+│     ├─ collect-bids.yml
 │     └─ validate-dashboard.yml
 ├─ database.rules.json, firebase.json
 └─ docs/
@@ -57,6 +58,7 @@ DI영업지원 대시보드 UI
 | `data/workflow-config.json` | 검토 기록 공유용 Firebase 설정 |
 | `scripts/fetch-nara-bids.mjs` | 나라장터 API 수집 스크립트 |
 | `.github/workflows/fetch-bids.yml` | 자동 수집 워크플로 |
+| `.github/workflows/collect-bids.yml` | 수집 단계(ubuntu·macOS 공용, `fetch-bids.yml`이 호출) |
 | `.github/workflows/validate-dashboard.yml` | `di.html` 스크립트 문법 검사 |
 | `database.rules.json`, `firebase.json` | Firebase Realtime Database 보안 규칙 |
 | `docs/DI_DASHBOARD_INTERNAL.md` | 본 내부 운영 문서 |
@@ -347,7 +349,7 @@ GitHub Actions의 `schedule`은 이 저장소에서 2~5시간 늦거나 아예 �
 | 구성 | 하는 일 |
 |---|---|
 | cron-job.org | 07·09·11·13·15·17시 정각에 `Sync Nara Bids`를 `slot=true`로 시작 |
-| `Sync Nara Bids` (`fetch-bids.yml`) | `gate`(ubuntu, 수 초)가 수집 여부를 판정하고 `fetch`(macOS)가 API 수집과 데이터 커밋을 한다. 판정은 `.github/scripts/should-fetch.mjs` |
+| `Sync Nara Bids` (`fetch-bids.yml`) | `gate`(ubuntu, 수 초)가 수집 여부를 판정하고 `fetch`(ubuntu)가 API 수집과 데이터 커밋을 한다. 실패하거나 서버를 배정받지 못하면 `fetch-backup`(macOS)이 다시 수집한다. 두 작업의 실제 단계는 `collect-bids.yml`에 있다. 예비 수집이 성공해도 실행 전체는 실패로 표시되므로 데이터 커밋 여부로 판단한다. 판정은 `.github/scripts/should-fetch.mjs` |
 | GitHub 15분 예약 | **예비.** 외부 스케줄러가 멈췄을 때, GitHub이 예약을 실행해 주면 같은 기준으로 수집 |
 
 판정 기준:
