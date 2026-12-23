@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T02:03:45.193Z",
+  "generatedAt": "2026-12-23T04:03:55.251Z",
   "timezone": "Asia/Seoul",
   "fetchMode": "incremental",
   "fetchDays": 3,
@@ -21,8 +21,8 @@
   "archiveMonthCount": 5,
   "rangeBegin": "202611240000",
   "rangeEnd": "202612232359",
-  "totalCount": 2979,
-  "rawCount": 287,
+  "totalCount": 2982,
+  "rawCount": 292,
   "successCalls": 172,
   "failedCalls": 0,
   "requestDelayMs": 500,
@@ -41,24 +41,289 @@
     "note": "Triggered by an external scheduler via workflow_dispatch; GitHub cron is a backup that can start hours late."
   },
   "serviceStats": {
-    "공고": 1519,
-    "사전규격": 535,
+    "공고": 1520,
+    "사전규격": 537,
     "발주계획": 925
   },
   "categoryStats": {
     "디스플레이/사이니지 계열": 248,
     "미디어/파사드 계열": 213,
-    "ITS/VMS 계열": 67,
-    "버스정보(BIT/BIS) 계열": 75,
+    "ITS/VMS 계열": 68,
+    "버스정보(BIT/BIS) 계열": 76,
     "품번 지정 품목": 56,
     "전광판 외 간접 사업/문화시설": 505,
     "전광판 외 간접 사업/건립": 931,
     "전광판 외 간접 사업/리모델링": 309,
-    "전광판 외 간접 사업/체육시설": 575
+    "전광판 외 간접 사업/체육시설": 576
   },
   "errors": [],
   "warnings": [],
   "bids": [
+    {
+      "bidId": "BF-R26BD00319089",
+      "bidNtceNo": "BF-R26BD00319089",
+      "bidNtceOrd": "",
+      "bidNtceNm": "혜원여자고등학교 본관 및 체육관 냉난방 구매 및 설치",
+      "ntceInsttNm": "서울특별시교육청 혜원여자고등학교",
+      "dminsttNm": "서울특별시교육청 혜원여자고등학교",
+      "assignBudgetAmt": 361579000,
+      "bidNtceRegistDt": "2026-12-23 11:59",
+      "bidClseDt": "2026-12-26 23:59",
+      "searchKeyword": "체육관",
+      "region": "서울",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=R26BD00319089",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00319089&fileType=BFDTL&fileSeq=1"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "물품",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2026-12-26 23:59",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "손동오",
+        "officerTel": "***********",
+        "officerEmail": "",
+        "referenceNo": "2168200732",
+        "linkedBidNoList": "",
+        "productName": "혜원여자고등학교 본관 및 체육관 냉난방 구매 및 설치",
+        "productDetails": "[1^4010180601^전기히트펌프]",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "물품"
+      },
+      "refNo": "2168200732",
+      "linkedBidNtceNoList": "",
+      "linkedPlanNo": "",
+      "matchedKeywords": [
+        "체육관"
+      ]
+    },
+    {
+      "bidId": "BF-R26BD00319091",
+      "bidNtceNo": "BF-R26BD00319091",
+      "bidNtceOrd": "",
+      "bidNtceNm": "2027~2028년 대전충남본부 고속도로 ITS 유지관리 엔지니어링 사업",
+      "ntceInsttNm": "한국도로공사",
+      "dminsttNm": "한국도로공사",
+      "assignBudgetAmt": 8064000000,
+      "bidNtceRegistDt": "2026-12-23 11:34",
+      "bidClseDt": "2026-12-26 13:00",
+      "searchKeyword": "ITS",
+      "region": "대전",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=R26BD00319091",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "용역",
+      "documentUrls": [],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "용역",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2026-12-26 13:00",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "",
+        "officerTel": "",
+        "officerEmail": "",
+        "referenceNo": "20261223000003",
+        "linkedBidNoList": "",
+        "productName": "2027~2028년 대전충남본부 고속도로 ITS 유지관리 엔지니어링 사업",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "기술용역"
+      },
+      "refNo": "20261223000003",
+      "linkedBidNtceNoList": "",
+      "linkedPlanNo": "",
+      "matchedKeywords": [
+        "ITS"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01920786-000",
+      "bidNtceNo": "R26BK01920786",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "2027년 포천시 버스정보시스템(BIS) 유지관리 용역",
+      "ntceInsttNm": "경기도 포천시",
+      "dminsttNm": "경기도 포천시",
+      "assignBudgetAmt": 130000000,
+      "bidNtceRegistDt": "2026-12-23 11:22",
+      "bidClseDt": "2026-12-31 15:00",
+      "deadlineBasis": "",
+      "searchKeyword": "BIS",
+      "region": "경기",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920786&bidPbancOrd=000",
+      "contractMethod": "제한경쟁 / 적격심사",
+      "contractMethods": [
+        "제한경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01920786&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01920786&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01920786&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920786&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920786&bidPbancOrd=000",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "적격심사제-관리규정외 수기심사(총점입력)",
+        "contractType": "제한경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-23 18:00",
+        "bidClseDt": "2026-12-31 15:00",
+        "openDt": "2026-12-31 16:00",
+        "registerDeadline": "2026-12-30 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "장예철",
+        "officerTel": "031-538-2091",
+        "officerEmail": "",
+        "referenceNo": "포천시 공고 제2026 – 3322호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "BIS",
+        "버스정보"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01919880-001",
+      "bidNtceNo": "R26BK01919880",
+      "bidNtceOrd": "001",
+      "bidNtceNm": "전라남도교육청 영암도서관 신축(이설) 전기공사 관급자재(자동제어장치) 구입",
+      "ntceInsttNm": "전남광주통합특별시교육청 전남청사",
+      "dminsttNm": "전남광주통합특별시교육청 전남청사",
+      "assignBudgetAmt": 106000000,
+      "bidNtceRegistDt": "2026-12-23 11:02",
+      "bidClseDt": "2026-12-29 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "신축",
+      "region": "광주",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919880&bidPbancOrd=001",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919880&bidPbancOrd=001"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919880&bidPbancOrd=001",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "취소공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-22 18:00",
+        "bidClseDt": "2026-12-29 10:00",
+        "openDt": "2026-12-29 11:00",
+        "registerDeadline": "2026-12-28 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "신인성",
+        "officerTel": "061-260-0845",
+        "officerEmail": "",
+        "referenceNo": "전남광주통합특별시교육청 공고 제2026-556호",
+        "linkedBidNoList": "",
+        "productName": "빌딩자동제어장치",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "신축"
+      ]
+    },
     {
       "bidId": "BF-R26BD00319041",
       "bidNtceNo": "BF-R26BD00319041",
@@ -66,7 +331,7 @@
       "bidNtceNm": "2027~2028년 서울경기본부 고속도로 ITS 유지관리 엔지니어링 사업",
       "ntceInsttNm": "한국도로공사",
       "dminsttNm": "한국도로공사",
-      "assignBudgetAmt": 9023839000,
+      "assignBudgetAmt": 9023915000,
       "bidNtceRegistDt": "2026-12-23 10:30",
       "bidClseDt": "2026-12-26 13:00",
       "searchKeyword": "ITS",
@@ -6196,85 +6461,6 @@
       ]
     },
     {
-      "bidId": "BID-R26BK01919880-000",
-      "bidNtceNo": "R26BK01919880",
-      "bidNtceOrd": "000",
-      "bidNtceNm": "전라남도교육청 영암도서관 신축(이설) 전기공사 관급자재(자동제어장치) 구입",
-      "ntceInsttNm": "전남광주통합특별시교육청 전남청사",
-      "dminsttNm": "전남광주통합특별시교육청 전남청사",
-      "assignBudgetAmt": 106000000,
-      "bidNtceRegistDt": "2026-12-22 15:08",
-      "bidClseDt": "2026-12-29 10:00",
-      "deadlineBasis": "",
-      "searchKeyword": "신축",
-      "region": "광주",
-      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919880&bidPbancOrd=000",
-      "contractMethod": "수의계약",
-      "contractMethods": [
-        "수의계약"
-      ],
-      "contractMethodRaw": "수의계약",
-      "serviceType": "공고",
-      "businessType": "물품",
-      "documentUrls": [
-        {
-          "label": "공고규격서 1",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919880&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
-        },
-        {
-          "label": "공고규격서 2",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919880&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
-        },
-        {
-          "label": "공고규격서 3",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919880&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
-        },
-        {
-          "label": "공고규격서 4",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01919880&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=01"
-        },
-        {
-          "label": "상세 URL",
-          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919880&bidPbancOrd=000"
-        }
-      ],
-      "detailInfo": {
-        "serviceType": "공고",
-        "businessType": "물품",
-        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919880&bidPbancOrd=000",
-        "contractMethodRaw": "수의계약",
-        "bidMethod": "전자입찰",
-        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
-        "contractType": "수의계약",
-        "noticeKind": "등록공고",
-        "restrictionRegion": "",
-        "bidBeginDt": "2026-12-22 18:00",
-        "bidClseDt": "2026-12-29 10:00",
-        "openDt": "2026-12-29 11:00",
-        "registerDeadline": "2026-12-28 18:00",
-        "opinionCloseDt": "",
-        "deliveryLimitDt": "",
-        "orderYear": "",
-        "orderMonth": "",
-        "department": "",
-        "officerName": "신인성",
-        "officerTel": "061-260-0845",
-        "officerEmail": "",
-        "referenceNo": "전남광주통합특별시교육청 공고 제2026-556호",
-        "linkedBidNoList": "",
-        "productName": "빌딩자동제어장치",
-        "productDetails": "",
-        "purpose": "",
-        "quantity": "",
-        "unit": "",
-        "orderAmount": 0,
-        "rawBusinessDivision": ""
-      },
-      "matchedKeywords": [
-        "신축"
-      ]
-    },
-    {
       "bidId": "PL-R26DD20981187",
       "bidNtceNo": "PL-R26DD20981187",
       "bidNtceOrd": "",
@@ -6323,7 +6509,7 @@
         "officerTel": "061-260-0893",
         "officerEmail": "",
         "referenceNo": "",
-        "linkedBidNoList": "R26BK01919880000",
+        "linkedBidNoList": "R26BK01919880001",
         "productName": "빌딩자동제어장치",
         "productDetails": "",
         "purpose": "관급자재",
@@ -6342,9 +6528,9 @@
           {
             "no": "R26BK01919880",
             "title": "전라남도교육청 영암도서관 신축(이설) 전기공사 관급자재(자동제어장치) 구입",
-            "date": "2026-12-22",
+            "date": "2026-12-23",
             "closeDt": "2026-12-29 10:00",
-            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919880&bidPbancOrd=000",
+            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01919880&bidPbancOrd=001",
             "basis": "번호"
           }
         ]
@@ -61555,7 +61741,19 @@
       "matchedKeywords": [
         "BIS",
         "버스정보"
-      ]
+      ],
+      "stages": {
+        "bid": [
+          {
+            "no": "R26BK01920786",
+            "title": "2027년 포천시 버스정보시스템(BIS) 유지관리 용역",
+            "date": "2026-12-23",
+            "closeDt": "2026-12-31 15:00",
+            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920786&bidPbancOrd=000",
+            "basis": "이름"
+          }
+        ]
+      }
     },
     {
       "bidId": "PL-R26DD20971688",
@@ -61629,6 +61827,16 @@
             "date": "2026-12-14",
             "closeDt": "2026-12-19 23:59",
             "url": "https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=R26BD00315886",
+            "basis": "이름"
+          }
+        ],
+        "bid": [
+          {
+            "no": "R26BK01920786",
+            "title": "2027년 포천시 버스정보시스템(BIS) 유지관리 용역",
+            "date": "2026-12-23",
+            "closeDt": "2026-12-31 15:00",
+            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01920786&bidPbancOrd=000",
             "basis": "이름"
           }
         ]
