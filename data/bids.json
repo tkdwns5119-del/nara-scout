@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-27T08:03:18.137Z",
+  "generatedAt": "2026-12-27T22:13:17.574Z",
   "timezone": "Asia/Seoul",
-  "fetchMode": "incremental",
-  "fetchDays": 3,
-  "lastFullRefreshAt": "2026-12-26T22:12:55.023Z",
-  "lastCompleteBidRefreshAt": "2026-12-26T22:12:55.023Z",
+  "fetchMode": "full",
+  "fetchDays": 30,
+  "lastFullRefreshAt": "2026-12-27T22:13:17.574Z",
+  "lastCompleteBidRefreshAt": "2026-12-27T22:13:17.574Z",
   "bidChunkDays": 7,
   "planWindow": {
     "postDays": 7,
@@ -19,11 +19,11 @@
   "chunkDays": 15,
   "historyRetentionMonths": 12,
   "archiveMonthCount": 5,
-  "rangeBegin": "202611280000",
-  "rangeEnd": "202612272359",
-  "totalCount": 2642,
-  "rawCount": 5,
-  "successCalls": 172,
+  "rangeBegin": "202611290000",
+  "rangeEnd": "202612282359",
+  "totalCount": 2639,
+  "rawCount": 3239,
+  "successCalls": 872,
   "failedCalls": 0,
   "requestDelayMs": 500,
   "maxPagesPerQuery": 5,
@@ -41,24 +41,88 @@
     "note": "Triggered by an external scheduler via workflow_dispatch; GitHub cron is a backup that can start hours late."
   },
   "serviceStats": {
-    "공고": 1344,
-    "사전규격": 449,
-    "발주계획": 849
+    "공고": 1343,
+    "사전규격": 448,
+    "발주계획": 848
   },
   "categoryStats": {
     "디스플레이/사이니지 계열": 227,
     "미디어/파사드 계열": 163,
-    "ITS/VMS 계열": 73,
+    "ITS/VMS 계열": 74,
     "버스정보(BIT/BIS) 계열": 62,
     "품번 지정 품목": 47,
-    "전광판 외 간접 사업/문화시설": 460,
+    "전광판 외 간접 사업/문화시설": 458,
     "전광판 외 간접 사업/건립": 809,
     "전광판 외 간접 사업/리모델링": 253,
-    "전광판 외 간접 사업/체육시설": 548
+    "전광판 외 간접 사업/체육시설": 546
   },
   "errors": [],
   "warnings": [],
   "bids": [
+    {
+      "bidId": "PL-R26DD20984771",
+      "bidNtceNo": "PL-R26DD20984771",
+      "bidNtceOrd": "",
+      "bidNtceNm": "2027년 김제시 지능형교통시스템(ITS) 유지보수 용역",
+      "ntceInsttNm": "전북특별자치도 김제시",
+      "dminsttNm": "전북특별자치도 김제시",
+      "assignBudgetAmt": 330000000,
+      "bidNtceRegistDt": "2026-12-27 18:01",
+      "bidClseDt": "2026-12",
+      "searchKeyword": "ITS",
+      "region": "전라",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20984771",
+      "contractMethod": "제한경쟁",
+      "contractMethods": [
+        "제한경쟁"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "발주계획",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "발주계획 상세 URL",
+          "url": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20984771"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "발주계획",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20984771",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "제한경쟁",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "2026",
+        "orderMonth": "12",
+        "department": "교통행정과",
+        "officerName": "조세형",
+        "officerTel": "063-540-3467",
+        "officerEmail": "",
+        "referenceNo": "",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "0",
+        "unit": "",
+        "orderAmount": 330000000,
+        "rawBusinessDivision": "기술용역"
+      },
+      "orderYear": "2026",
+      "orderMnth": "12",
+      "matchedKeywords": [
+        "ITS"
+      ]
+    },
     {
       "bidId": "PL-R26DD20984748",
       "bidNtceNo": "PL-R26DD20984748",
@@ -198436,83 +198500,6 @@
       ]
     },
     {
-      "bidId": "BF-R26BD00308421",
-      "bidNtceNo": "BF-R26BD00308421",
-      "bidNtceOrd": "",
-      "bidNtceNm": "2027년 반도체융복합센터 청소관리 용역",
-      "ntceInsttNm": "경기도 이천시",
-      "dminsttNm": "경기도 이천시",
-      "assignBudgetAmt": 177331000,
-      "bidNtceRegistDt": "2026-11-30 08:53",
-      "bidClseDt": "2026-12-06 23:59",
-      "searchKeyword": "복합센터",
-      "region": "경기",
-      "g2bUrl": "https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=R26BD00308421",
-      "contractMethod": "사전규격",
-      "contractMethods": [
-        "사전규격"
-      ],
-      "contractMethodRaw": "",
-      "serviceType": "사전규격",
-      "businessType": "용역",
-      "documentUrls": [
-        {
-          "label": "규격문서 1",
-          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00308421&fileType=BFDTL&fileSeq=1"
-        }
-      ],
-      "detailInfo": {
-        "serviceType": "사전규격",
-        "businessType": "용역",
-        "originalPageUrl": "",
-        "contractMethodRaw": "",
-        "bidMethod": "",
-        "awardMethod": "",
-        "contractType": "",
-        "noticeKind": "",
-        "restrictionRegion": "",
-        "bidBeginDt": "",
-        "bidClseDt": "",
-        "openDt": "",
-        "registerDeadline": "",
-        "opinionCloseDt": "2026-12-06 23:59",
-        "deliveryLimitDt": "2027-12-31 00:00",
-        "orderYear": "",
-        "orderMonth": "",
-        "department": "",
-        "officerName": "김보형",
-        "officerTel": "031-644-2120",
-        "officerEmail": "",
-        "referenceNo": "첨단산업과-983",
-        "linkedBidNoList": "R26BK01882275",
-        "productName": "2027년 반도체융복합센터 청소관리 용역",
-        "productDetails": "",
-        "purpose": "",
-        "quantity": "",
-        "unit": "",
-        "orderAmount": 0,
-        "rawBusinessDivision": "일반용역"
-      },
-      "refNo": "첨단산업과-983",
-      "linkedBidNtceNoList": "R26BK01882275",
-      "linkedPlanNo": "",
-      "matchedKeywords": [
-        "복합센터"
-      ],
-      "stages": {
-        "bid": [
-          {
-            "no": "R26BK01882275",
-            "title": "2027년 반도체융복합센터 청소관리 용역",
-            "date": "2026-12-07",
-            "closeDt": "2026-12-15 10:00",
-            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01882275&bidPbancOrd=000",
-            "basis": "번호"
-          }
-        ]
-      }
-    },
-    {
       "bidId": "PL-R26DD20950022",
       "bidNtceNo": "PL-R26DD20950022",
       "bidNtceOrd": "",
@@ -199244,243 +199231,6 @@
       "matchedKeywords": [
         "커뮤니티센터"
       ]
-    },
-    {
-      "bidId": "PL-R26DD20949296",
-      "bidNtceNo": "PL-R26DD20949296",
-      "bidNtceOrd": "",
-      "bidNtceNm": "국민체육센터 숙소 냉난방기 구매설치",
-      "ntceInsttNm": "강원특별자치도 원주시",
-      "dminsttNm": "강원특별자치도 원주시",
-      "assignBudgetAmt": 54815200,
-      "bidNtceRegistDt": "2026-11-28 06:59",
-      "bidClseDt": "2026-11",
-      "searchKeyword": "체육센터",
-      "region": "강원",
-      "g2bUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20949296",
-      "contractMethod": "수의계약",
-      "contractMethods": [
-        "수의계약"
-      ],
-      "contractMethodRaw": "수의계약",
-      "serviceType": "발주계획",
-      "businessType": "물품",
-      "documentUrls": [
-        {
-          "label": "발주계획 상세 URL",
-          "url": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20949296"
-        }
-      ],
-      "detailInfo": {
-        "serviceType": "발주계획",
-        "businessType": "물품",
-        "originalPageUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20949296",
-        "contractMethodRaw": "수의계약",
-        "bidMethod": "",
-        "awardMethod": "",
-        "contractType": "수의계약",
-        "noticeKind": "",
-        "restrictionRegion": "",
-        "bidBeginDt": "",
-        "bidClseDt": "",
-        "openDt": "",
-        "registerDeadline": "",
-        "opinionCloseDt": "",
-        "deliveryLimitDt": "",
-        "orderYear": "2026",
-        "orderMonth": "11",
-        "department": "체육과",
-        "officerName": "신정수",
-        "officerTel": "033-737-2872",
-        "officerEmail": "",
-        "referenceNo": "",
-        "linkedBidNoList": "R26BK01863377000",
-        "productName": "냉난방기",
-        "productDetails": "",
-        "purpose": "물품 구입",
-        "quantity": "1",
-        "unit": "식",
-        "orderAmount": 54815200,
-        "rawBusinessDivision": "물품"
-      },
-      "orderYear": "2026",
-      "orderMnth": "11",
-      "matchedKeywords": [
-        "체육센터"
-      ],
-      "stages": {
-        "bid": [
-          {
-            "no": "R26BK01863377",
-            "title": "국민체육센터 숙소 냉난방기 구매설치",
-            "date": "2026-11-30",
-            "closeDt": "2026-11-30 15:00",
-            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863377&bidPbancOrd=000",
-            "basis": "번호"
-          }
-        ]
-      }
-    },
-    {
-      "bidId": "BID-R26BK01863372-000",
-      "bidNtceNo": "R26BK01863372",
-      "bidNtceOrd": "000",
-      "bidNtceNm": "강동면 안인진리 축구경기장 조성사업 소규모환경영향평가 용역",
-      "ntceInsttNm": "강원특별자치도 강릉시",
-      "dminsttNm": "강원특별자치도 강릉시",
-      "assignBudgetAmt": 57200000,
-      "bidNtceRegistDt": "2026-11-28 02:49",
-      "bidClseDt": "2026-12-03 10:00",
-      "deadlineBasis": "",
-      "searchKeyword": "경기장",
-      "region": "강원",
-      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863372&bidPbancOrd=000",
-      "contractMethod": "수의계약",
-      "contractMethods": [
-        "수의계약"
-      ],
-      "contractMethodRaw": "수의계약",
-      "serviceType": "공고",
-      "businessType": "용역",
-      "documentUrls": [
-        {
-          "label": "공고규격서 1",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01863372&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=05"
-        },
-        {
-          "label": "공고규격서 2",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01863372&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=05"
-        },
-        {
-          "label": "공고규격서 3",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01863372&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=05"
-        },
-        {
-          "label": "상세 URL",
-          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863372&bidPbancOrd=000"
-        }
-      ],
-      "detailInfo": {
-        "serviceType": "공고",
-        "businessType": "용역",
-        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863372&bidPbancOrd=000",
-        "contractMethodRaw": "수의계약",
-        "bidMethod": "전자입찰",
-        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
-        "contractType": "수의계약",
-        "noticeKind": "등록공고",
-        "restrictionRegion": "",
-        "bidBeginDt": "2026-11-30 10:00",
-        "bidClseDt": "2026-12-03 10:00",
-        "openDt": "2026-12-03 11:00",
-        "registerDeadline": "2026-12-02 18:00",
-        "opinionCloseDt": "",
-        "deliveryLimitDt": "",
-        "orderYear": "",
-        "orderMonth": "",
-        "department": "",
-        "officerName": "엄예슬",
-        "officerTel": "033-640-5462",
-        "officerEmail": "",
-        "referenceNo": "강릉시 수의알림 제2026-354호",
-        "linkedBidNoList": "",
-        "productName": "",
-        "productDetails": "",
-        "purpose": "",
-        "quantity": "",
-        "unit": "",
-        "orderAmount": 0,
-        "rawBusinessDivision": ""
-      },
-      "matchedKeywords": [
-        "경기장",
-        "축구"
-      ]
-    },
-    {
-      "bidId": "PL-R26DD20949254",
-      "bidNtceNo": "PL-R26DD20949254",
-      "bidNtceOrd": "",
-      "bidNtceNm": "강동면 안인진리 축구경기장 조성사업 소규모환경영향평가 용역",
-      "ntceInsttNm": "강원특별자치도 강릉시",
-      "dminsttNm": "강원특별자치도 강릉시",
-      "assignBudgetAmt": 57200000,
-      "bidNtceRegistDt": "2026-11-28 01:39",
-      "bidClseDt": "2026-11",
-      "searchKeyword": "경기장",
-      "region": "강원",
-      "g2bUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20949254",
-      "contractMethod": "수의계약",
-      "contractMethods": [
-        "수의계약"
-      ],
-      "contractMethodRaw": "수의계약",
-      "serviceType": "발주계획",
-      "businessType": "용역",
-      "documentUrls": [
-        {
-          "label": "발주계획 상세 URL",
-          "url": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20949254"
-        }
-      ],
-      "detailInfo": {
-        "serviceType": "발주계획",
-        "businessType": "용역",
-        "originalPageUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20949254",
-        "contractMethodRaw": "수의계약",
-        "bidMethod": "",
-        "awardMethod": "",
-        "contractType": "수의계약",
-        "noticeKind": "",
-        "restrictionRegion": "",
-        "bidBeginDt": "",
-        "bidClseDt": "",
-        "openDt": "",
-        "registerDeadline": "",
-        "opinionCloseDt": "",
-        "deliveryLimitDt": "",
-        "orderYear": "2026",
-        "orderMonth": "11",
-        "department": "체육과",
-        "officerName": "한혜정",
-        "officerTel": "033-640-5952",
-        "officerEmail": "",
-        "referenceNo": "",
-        "linkedBidNoList": "R26BK01863372000,R26BK01913255001",
-        "productName": "",
-        "productDetails": "",
-        "purpose": "",
-        "quantity": "0",
-        "unit": "",
-        "orderAmount": 57200000,
-        "rawBusinessDivision": "기술용역"
-      },
-      "orderYear": "2026",
-      "orderMnth": "11",
-      "matchedKeywords": [
-        "경기장",
-        "축구"
-      ],
-      "stages": {
-        "bid": [
-          {
-            "no": "R26BK01913255",
-            "title": "강동면 안인진리 축구경기장 조성사업 소규모환경영향평가 용역",
-            "date": "2026-12-18",
-            "closeDt": "2026-12-23 11:00",
-            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01913255&bidPbancOrd=001",
-            "basis": "번호"
-          },
-          {
-            "no": "R26BK01863372",
-            "title": "강동면 안인진리 축구경기장 조성사업 소규모환경영향평가 용역",
-            "date": "2026-11-28",
-            "closeDt": "2026-12-03 10:00",
-            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01863372&bidPbancOrd=000",
-            "basis": "번호"
-          }
-        ]
-      }
     },
     {
       "bidId": "PL-R26DD20949073",
