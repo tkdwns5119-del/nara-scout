@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-28T22:13:34.819Z",
+  "generatedAt": "2026-12-29T00:19:08.749Z",
   "timezone": "Asia/Seoul",
-  "fetchMode": "full",
-  "fetchDays": 30,
+  "fetchMode": "incremental",
+  "fetchDays": 3,
   "lastFullRefreshAt": "2026-12-28T22:13:34.819Z",
   "lastCompleteBidRefreshAt": "2026-12-28T22:13:34.819Z",
   "bidChunkDays": 7,
@@ -11,9 +11,9 @@
     "months": 1
   },
   "newestByService": {
-    "공고": "2026-12-28",
-    "사전규격": "2026-12-28",
-    "발주계획": "2026-12-28"
+    "공고": "2026-12-29",
+    "사전규격": "2026-12-29",
+    "발주계획": "2026-12-29"
   },
   "rangeDays": 30,
   "chunkDays": 15,
@@ -21,9 +21,9 @@
   "archiveMonthCount": 5,
   "rangeBegin": "202611300000",
   "rangeEnd": "202612292359",
-  "totalCount": 2706,
-  "rawCount": 3322,
-  "successCalls": 872,
+  "totalCount": 2711,
+  "rawCount": 98,
+  "successCalls": 172,
   "failedCalls": 0,
   "requestDelayMs": 500,
   "maxPagesPerQuery": 5,
@@ -41,24 +41,376 @@
     "note": "Triggered by an external scheduler via workflow_dispatch; GitHub cron is a backup that can start hours late."
   },
   "serviceStats": {
-    "공고": 1379,
-    "사전규격": 461,
-    "발주계획": 866
+    "공고": 1381,
+    "사전규격": 462,
+    "발주계획": 868
   },
   "categoryStats": {
-    "디스플레이/사이니지 계열": 232,
-    "미디어/파사드 계열": 164,
+    "디스플레이/사이니지 계열": 233,
+    "미디어/파사드 계열": 165,
     "ITS/VMS 계열": 73,
-    "버스정보(BIT/BIS) 계열": 62,
+    "버스정보(BIT/BIS) 계열": 63,
     "품번 지정 품목": 48,
     "전광판 외 간접 사업/문화시설": 474,
-    "전광판 외 간접 사업/건립": 832,
+    "전광판 외 간접 사업/건립": 833,
     "전광판 외 간접 사업/리모델링": 258,
-    "전광판 외 간접 사업/체육시설": 563
+    "전광판 외 간접 사업/체육시설": 564
   },
   "errors": [],
   "warnings": [],
   "bids": [
+    {
+      "bidId": "PL-R26DD20986028",
+      "bidNtceNo": "PL-R26DD20986028",
+      "bidNtceOrd": "",
+      "bidNtceNm": "거제종합운동장 개보수 사업 설계공모",
+      "ntceInsttNm": "경상남도 거제시",
+      "dminsttNm": "경상남도 거제시",
+      "assignBudgetAmt": 1067400000,
+      "bidNtceRegistDt": "2026-12-29 09:14",
+      "bidClseDt": "2026-12",
+      "searchKeyword": "운동장",
+      "region": "경상",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20986028",
+      "contractMethod": "일반경쟁",
+      "contractMethods": [
+        "일반경쟁"
+      ],
+      "contractMethodRaw": "일반경쟁",
+      "serviceType": "발주계획",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "발주계획 상세 URL",
+          "url": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20986028"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "발주계획",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20986028",
+        "contractMethodRaw": "일반경쟁",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "일반경쟁",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "2026",
+        "orderMonth": "12",
+        "department": "회계과",
+        "officerName": "제상우",
+        "officerTel": "055-639-3000",
+        "officerEmail": "",
+        "referenceNo": "",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "0",
+        "unit": "",
+        "orderAmount": 1067400000,
+        "rawBusinessDivision": "기술용역"
+      },
+      "orderYear": "2026",
+      "orderMnth": "12",
+      "matchedKeywords": [
+        "운동장"
+      ]
+    },
+    {
+      "bidId": "PL-R26DD20986025",
+      "bidNtceNo": "PL-R26DD20986025",
+      "bidNtceOrd": "",
+      "bidNtceNm": "2027 국가유산 미디어아트-서귀포 김정희 유배지 구축 및 운영 용역",
+      "ntceInsttNm": "제주특별자치도",
+      "dminsttNm": "제주특별자치도",
+      "assignBudgetAmt": 1200000000,
+      "bidNtceRegistDt": "2026-12-29 09:12",
+      "bidClseDt": "2026-12",
+      "searchKeyword": "미디어",
+      "region": "제주",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20986025",
+      "contractMethod": "제한경쟁",
+      "contractMethods": [
+        "제한경쟁"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "발주계획",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "발주계획 상세 URL",
+          "url": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20986025"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "발주계획",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20986025",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "제한경쟁",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "2026",
+        "orderMonth": "12",
+        "department": "특별자치행정국 회계재산관리과",
+        "officerName": "문규연",
+        "officerTel": "064-710-6594",
+        "officerEmail": "",
+        "referenceNo": "",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "0",
+        "unit": "",
+        "orderAmount": 1200000000,
+        "rawBusinessDivision": "일반용역"
+      },
+      "orderYear": "2026",
+      "orderMnth": "12",
+      "matchedKeywords": [
+        "미디어"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01926680-000",
+      "bidNtceNo": "R26BK01926680",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "우수조달물품(2023056, LED실내조명등) 제3자단가계약",
+      "ntceInsttNm": "조달청",
+      "dminsttNm": "각 수요기관",
+      "assignBudgetAmt": 2472000,
+      "bidNtceRegistDt": "2026-12-29 08:39",
+      "bidClseDt": "2026-12-30 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "LED",
+      "region": "전국",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926680&bidPbancOrd=000",
+      "contractMethod": "수의계약 / 제3자단가",
+      "contractMethods": [
+        "수의계약",
+        "제3자단가"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01926680&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01926680&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926680&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926680&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자시담",
+        "awardMethod": "수의시담-수의시담(우수제품-3자단가)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-30 09:00",
+        "bidClseDt": "2026-12-30 10:00",
+        "openDt": "2026-12-30 10:30",
+        "registerDeadline": "2026-12-29 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "이우열",
+        "officerTel": "070-4056-6148",
+        "officerEmail": "",
+        "referenceNo": "",
+        "linkedBidNoList": "",
+        "productName": "LED실내조명등",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "LED"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01927365-000",
+      "bidNtceNo": "R26BK01927365",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "[53982][ANCHOR_ORBIT] 협동로봇 구동PC 그래픽카드 구매 외",
+      "ntceInsttNm": "포항공과대학교 산학협력단",
+      "dminsttNm": "포항공과대학교 산학협력단",
+      "assignBudgetAmt": 25608000,
+      "bidNtceRegistDt": "2026-12-29 08:38",
+      "bidClseDt": "2027-01-06 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "BIT",
+      "region": "전국",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01927365&bidPbancOrd=000",
+      "contractMethod": "일반경쟁",
+      "contractMethods": [
+        "일반경쟁"
+      ],
+      "contractMethodRaw": "일반경쟁",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01927365&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01927365&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01927365&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01927365&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01927365&bidPbancOrd=000",
+        "contractMethodRaw": "일반경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "최저가낙찰제-최저가낙찰자",
+        "contractType": "일반경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-29 09:00",
+        "bidClseDt": "2027-01-06 10:00",
+        "openDt": "2027-01-06 11:00",
+        "registerDeadline": "2027-01-05 17:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "오복주",
+        "officerTel": "054-279-2463",
+        "officerEmail": "",
+        "referenceNo": "1000053982",
+        "linkedBidNoList": "",
+        "productName": "컴퓨터서버",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "BIT"
+      ]
+    },
+    {
+      "bidId": "BF-R26BD00320486",
+      "bidNtceNo": "BF-R26BD00320486",
+      "bidNtceOrd": "",
+      "bidNtceNm": "공공형 UAM 지역시범사업 버티포트 건립 기본설계",
+      "ntceInsttNm": "경상북도",
+      "dminsttNm": "경상북도",
+      "assignBudgetAmt": 894167000,
+      "bidNtceRegistDt": "2026-12-29 08:06",
+      "bidClseDt": "2027-01-03 23:59",
+      "searchKeyword": "건립",
+      "region": "경상",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=R26BD00320486",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00320486&fileType=BFDTL&fileSeq=1"
+        },
+        {
+          "label": "규격문서 2",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00320486&fileType=BFDTL&fileSeq=2"
+        },
+        {
+          "label": "규격문서 3",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00320486&fileType=BFDTL&fileSeq=3"
+        },
+        {
+          "label": "규격문서 4",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00320486&fileType=BFDTL&fileSeq=4"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "용역",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2027-01-03 23:59",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "김성훈",
+        "officerTel": "054-880-2922",
+        "officerEmail": "",
+        "referenceNo": "공항추진단-2487",
+        "linkedBidNoList": "",
+        "productName": "공공형 UAM 지역시범사업 버티포트 건립 기본설계",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "기술용역"
+      },
+      "refNo": "공항추진단-2487",
+      "linkedBidNtceNoList": "",
+      "linkedPlanNo": "",
+      "matchedKeywords": [
+        "건립"
+      ]
+    },
     {
       "bidId": "PL-R26DD20985887",
       "bidNtceNo": "PL-R26DD20985887",
