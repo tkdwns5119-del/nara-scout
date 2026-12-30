@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T02:36:51.147Z",
+  "generatedAt": "2026-12-30T04:03:37.733Z",
   "timezone": "Asia/Seoul",
   "fetchMode": "incremental",
   "fetchDays": 3,
@@ -21,8 +21,8 @@
   "archiveMonthCount": 5,
   "rangeBegin": "202612010000",
   "rangeEnd": "202612302359",
-  "totalCount": 2680,
-  "rawCount": 201,
+  "totalCount": 2682,
+  "rawCount": 203,
   "successCalls": 172,
   "failedCalls": 0,
   "requestDelayMs": 500,
@@ -41,9 +41,9 @@
     "note": "Triggered by an external scheduler via workflow_dispatch; GitHub cron is a backup that can start hours late."
   },
   "serviceStats": {
-    "공고": 1365,
+    "공고": 1366,
     "사전규격": 452,
-    "발주계획": 863
+    "발주계획": 864
   },
   "categoryStats": {
     "디스플레이/사이니지 계열": 237,
@@ -52,13 +52,160 @@
     "버스정보(BIT/BIS) 계열": 69,
     "품번 지정 품목": 44,
     "전광판 외 간접 사업/문화시설": 468,
-    "전광판 외 간접 사업/건립": 815,
-    "전광판 외 간접 사업/리모델링": 258,
+    "전광판 외 간접 사업/건립": 816,
+    "전광판 외 간접 사업/리모델링": 259,
     "전광판 외 간접 사업/체육시설": 550
   },
   "errors": [],
   "warnings": [],
   "bids": [
+    {
+      "bidId": "PL-R26DD20988209",
+      "bidNtceNo": "PL-R26DD20988209",
+      "bidNtceOrd": "",
+      "bidNtceNm": "원주 가정형 Wee센터 이전 신축 설계용역",
+      "ntceInsttNm": "강원특별자치도교육청",
+      "dminsttNm": "강원특별자치도교육청",
+      "assignBudgetAmt": 401168000,
+      "bidNtceRegistDt": "2026-12-30 12:25",
+      "bidClseDt": "2026-12",
+      "searchKeyword": "신축",
+      "region": "강원",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20988209",
+      "contractMethod": "제한경쟁",
+      "contractMethods": [
+        "제한경쟁"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "발주계획",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "발주계획 상세 URL",
+          "url": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20988209"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "발주계획",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20988209",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "제한경쟁",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "2026",
+        "orderMonth": "12",
+        "department": "시설과",
+        "officerName": "윤지상",
+        "officerTel": "033-259-0829",
+        "officerEmail": "",
+        "referenceNo": "",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "0",
+        "unit": "",
+        "orderAmount": 401168000,
+        "rawBusinessDivision": "일반용역"
+      },
+      "orderYear": "2026",
+      "orderMnth": "12",
+      "matchedKeywords": [
+        "신축"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01928792-000",
+      "bidNtceNo": "R26BK01928792",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "구례고 그린스마트스쿨 후관동 내진보강 및 리모델링 건설폐기물 처리용역",
+      "ntceInsttNm": "전남광주통합특별시교육청 전남광주통합특별시구례교육지원청",
+      "dminsttNm": "전남광주통합특별시교육청 전남광주통합특별시구례교육지원청",
+      "assignBudgetAmt": 28982000,
+      "bidNtceRegistDt": "2026-12-30 11:45",
+      "bidClseDt": "2027-01-06 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "리모델링",
+      "region": "광주",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01928792&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928792&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928792&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928792&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928792&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"
+        },
+        {
+          "label": "공고규격서 5",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928792&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=03"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01928792&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01928792&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자입찰",
+        "awardMethod": "소액수의견적-소액수의견적(2인 이상 견적 제출)",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-31 10:00",
+        "bidClseDt": "2027-01-06 10:00",
+        "openDt": "2027-01-06 11:00",
+        "registerDeadline": "2027-01-05 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "최선미",
+        "officerTel": "061-780-6671",
+        "officerEmail": "",
+        "referenceNo": "구례교육지원청 공고 제2026-224호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "리모델링"
+      ]
+    },
     {
       "bidId": "BID-R26BK01929898-000",
       "bidNtceNo": "R26BK01929898",
