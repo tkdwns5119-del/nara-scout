@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T06:03:38.546Z",
+  "generatedAt": "2026-12-30T08:03:46.195Z",
   "timezone": "Asia/Seoul",
   "fetchMode": "incremental",
   "fetchDays": 3,
@@ -21,8 +21,8 @@
   "archiveMonthCount": 5,
   "rangeBegin": "202612010000",
   "rangeEnd": "202612302359",
-  "totalCount": 2698,
-  "rawCount": 223,
+  "totalCount": 2709,
+  "rawCount": 235,
   "successCalls": 172,
   "failedCalls": 0,
   "requestDelayMs": 500,
@@ -41,24 +41,857 @@
     "note": "Triggered by an external scheduler via workflow_dispatch; GitHub cron is a backup that can start hours late."
   },
   "serviceStats": {
-    "공고": 1377,
-    "사전규격": 454,
-    "발주계획": 867
+    "공고": 1382,
+    "사전규격": 457,
+    "발주계획": 870
   },
   "categoryStats": {
     "디스플레이/사이니지 계열": 240,
-    "미디어/파사드 계열": 165,
-    "ITS/VMS 계열": 74,
+    "미디어/파사드 계열": 166,
+    "ITS/VMS 계열": 75,
     "버스정보(BIT/BIS) 계열": 71,
     "품번 지정 품목": 44,
-    "전광판 외 간접 사업/문화시설": 468,
-    "전광판 외 간접 사업/건립": 819,
+    "전광판 외 간접 사업/문화시설": 471,
+    "전광판 외 간접 사업/건립": 824,
     "전광판 외 간접 사업/리모델링": 261,
-    "전광판 외 간접 사업/체육시설": 556
+    "전광판 외 간접 사업/체육시설": 557
   },
   "errors": [],
   "warnings": [],
   "bids": [
+    {
+      "bidId": "PL-R26DD20988622",
+      "bidNtceNo": "PL-R26DD20988622",
+      "bidNtceOrd": "",
+      "bidNtceNm": "주택건설공사 전기감리자 모집공고(청주 새터지구 A2 공동주택 신축공사)",
+      "ntceInsttNm": "충청북도 청주시",
+      "dminsttNm": "충청북도 청주시",
+      "assignBudgetAmt": 1095401550,
+      "bidNtceRegistDt": "2026-12-30 16:58",
+      "bidClseDt": "2026-12",
+      "searchKeyword": "신축",
+      "region": "충청",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20988622",
+      "contractMethod": "일반경쟁",
+      "contractMethods": [
+        "일반경쟁"
+      ],
+      "contractMethodRaw": "일반경쟁",
+      "serviceType": "발주계획",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "발주계획 상세 URL",
+          "url": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20988622"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "발주계획",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20988622",
+        "contractMethodRaw": "일반경쟁",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "일반경쟁",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "2026",
+        "orderMonth": "12",
+        "department": "주택국 공동주택과",
+        "officerName": "장재규",
+        "officerTel": "043-201-2493",
+        "officerEmail": "",
+        "referenceNo": "",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "0",
+        "unit": "",
+        "orderAmount": 1095401550,
+        "rawBusinessDivision": "기술용역"
+      },
+      "orderYear": "2026",
+      "orderMnth": "12",
+      "matchedKeywords": [
+        "신축"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01926166-004",
+      "bidNtceNo": "R26BK01926166",
+      "bidNtceOrd": "004",
+      "bidNtceNm": "[긴급]혜원여자고등학교 본관 및 체육관 냉난방 구매 및 설치",
+      "ntceInsttNm": "서울특별시교육청 혜원여자고등학교",
+      "dminsttNm": "서울특별시교육청 혜원여자고등학교",
+      "assignBudgetAmt": 361579000,
+      "bidNtceRegistDt": "2026-12-30 16:52",
+      "bidClseDt": "2027-01-06 10:00",
+      "deadlineBasis": "",
+      "searchKeyword": "체육관",
+      "region": "서울",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926166&bidPbancOrd=004",
+      "contractMethod": "제한경쟁 / 적격심사",
+      "contractMethods": [
+        "제한경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01926166&bidPbancOrd=004&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01926166&bidPbancOrd=004&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01926166&bidPbancOrd=004&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01926166&bidPbancOrd=004&fileType=&fileSeq=4&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926166&bidPbancOrd=004"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926166&bidPbancOrd=004",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "적격심사제-추정가격이 10억원 미만 고시금액 이상인 물품의 평가기준(물품구매)",
+        "contractType": "제한경쟁",
+        "noticeKind": "변경공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-31 10:00",
+        "bidClseDt": "2027-01-06 10:00",
+        "openDt": "2027-01-06 11:00",
+        "registerDeadline": "2027-01-05 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "손동오",
+        "officerTel": "02-6491-7903",
+        "officerEmail": "",
+        "referenceNo": "2168200732",
+        "linkedBidNoList": "",
+        "productName": "전기히트펌프",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "체육관"
+      ]
+    },
+    {
+      "bidId": "BF-R26BD00321281",
+      "bidNtceNo": "BF-R26BD00321281",
+      "bidNtceOrd": "",
+      "bidNtceNm": "원주고등학교 체육물품(야구·펜싱·역도) 구입",
+      "ntceInsttNm": "강원특별자치도교육청 원주고등학교",
+      "dminsttNm": "강원특별자치도교육청 원주고등학교",
+      "assignBudgetAmt": 375189000,
+      "bidNtceRegistDt": "2026-12-30 16:52",
+      "bidClseDt": "2027-01-03 23:59",
+      "searchKeyword": "야구",
+      "region": "강원",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=R26BD00321281",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00321281&fileType=BFDTL&fileSeq=1"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "물품",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2027-01-03 23:59",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "류동석",
+        "officerTel": "",
+        "officerEmail": "",
+        "referenceNo": "원주고등학교-20261230",
+        "linkedBidNoList": "",
+        "productName": "원주고등학교 체육물품(야구·펜싱·역도) 구입",
+        "productDetails": "[1^4921979901^펜싱심판기],[2^4921979501^펜싱피스트],[3^4922151101^스포츠용품가방],[4^4921979701^펜싱검],[5^4921979801^펜싱재킷],[6^4921979601^펜싱마스크],[7^4922150301^운동용보호대],[8^4922158201^기타운동경기용구],[9^4921181501^전신반응측정기],[10^4214180502^개인용저주파자극기],[11^4916150801^볼머신기],[12^4512151601^캠코더],[13^4922150501^경기용안전망],[14^4921187101^제자리멀리뛰기측정기],[15^4921189001^종합체력진단장비],[16^4921180702^배근력계],[17^4921183101^윗몸일으키기측정기],[18^4921181201^유연성측정기],[19^4921181901^동작분석기],[20^4921181301^점프미터]",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "물품"
+      },
+      "refNo": "원주고등학교-20261230",
+      "linkedBidNtceNoList": "",
+      "linkedPlanNo": "",
+      "matchedKeywords": [
+        "야구"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01930596-000",
+      "bidNtceNo": "R26BK01930596",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "[전기2-2898] 수배전반 [부산 반다비 체육센터 건립사업 전기공사]",
+      "ntceInsttNm": "조달청 부산지방조달청",
+      "dminsttNm": "부산광역시 건설본부",
+      "assignBudgetAmt": 245267630,
+      "bidNtceRegistDt": "2026-12-30 16:48",
+      "bidClseDt": "2026-12-31 11:00",
+      "deadlineBasis": "",
+      "searchKeyword": "체육센터",
+      "region": "부산",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930596&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930596&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930596&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자시담",
+        "awardMethod": "수의시담-수의시담",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-31 10:00",
+        "bidClseDt": "2026-12-31 11:00",
+        "openDt": "2026-12-31 12:00",
+        "registerDeadline": "2026-12-30 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "박지원",
+        "officerTel": "051-330-6536",
+        "officerEmail": "",
+        "referenceNo": "",
+        "linkedBidNoList": "",
+        "productName": "폐쇄형배전반",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "체육센터",
+        "건립"
+      ]
+    },
+    {
+      "bidId": "PL-R26DD20988580",
+      "bidNtceNo": "PL-R26DD20988580",
+      "bidNtceOrd": "",
+      "bidNtceNm": "주택건설 건축감리자 모집공고(청주 새터지구 A2 공동주택 신축공사)",
+      "ntceInsttNm": "충청북도 청주시",
+      "dminsttNm": "충청북도 청주시",
+      "assignBudgetAmt": 4177362169,
+      "bidNtceRegistDt": "2026-12-30 16:31",
+      "bidClseDt": "2026-12",
+      "searchKeyword": "신축",
+      "region": "충청",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20988580",
+      "contractMethod": "일반경쟁",
+      "contractMethods": [
+        "일반경쟁"
+      ],
+      "contractMethodRaw": "일반경쟁",
+      "serviceType": "발주계획",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "발주계획 상세 URL",
+          "url": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20988580"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "발주계획",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20988580",
+        "contractMethodRaw": "일반경쟁",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "일반경쟁",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "2026",
+        "orderMonth": "12",
+        "department": "주택국 공동주택과",
+        "officerName": "장재규",
+        "officerTel": "043-201-2493",
+        "officerEmail": "",
+        "referenceNo": "",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "0",
+        "unit": "",
+        "orderAmount": 4177362169,
+        "rawBusinessDivision": "기술용역"
+      },
+      "orderYear": "2026",
+      "orderMnth": "12",
+      "matchedKeywords": [
+        "신축"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01930748-000",
+      "bidNtceNo": "R26BK01930748",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "2027년 화성시 군공항대응과 뉴미디어 홍보 운영 용역",
+      "ntceInsttNm": "경기도 화성시",
+      "dminsttNm": "경기도 화성시",
+      "assignBudgetAmt": 176915000,
+      "bidNtceRegistDt": "2026-12-30 16:20",
+      "bidClseDt": "2026-12-31 14:00",
+      "deadlineBasis": "",
+      "searchKeyword": "미디어",
+      "region": "경기",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930748&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930748&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930748&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자시담",
+        "awardMethod": "수의시담-수의시담",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-31 10:00",
+        "bidClseDt": "2026-12-31 14:00",
+        "openDt": "2026-12-31 15:00",
+        "registerDeadline": "2026-12-31 10:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "고지은",
+        "officerTel": "031-5189-2265",
+        "officerEmail": "",
+        "referenceNo": "회계과-45777",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "미디어"
+      ]
+    },
+    {
+      "bidId": "BF-R26BD00321248",
+      "bidNtceNo": "BF-R26BD00321248",
+      "bidNtceOrd": "",
+      "bidNtceNm": "2027년 구미시 지능형교통체계(ITS) 유지관리 용역",
+      "ntceInsttNm": "조달청 대구지방조달청",
+      "dminsttNm": "경상북도 구미시",
+      "assignBudgetAmt": 432221580,
+      "bidNtceRegistDt": "2026-12-30 16:10",
+      "bidClseDt": "2027-01-04 23:59",
+      "searchKeyword": "ITS",
+      "region": "경상",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=R26BD00321248",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00321248&fileType=BFDTL&fileSeq=1"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "용역",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2027-01-04 23:59",
+        "deliveryLimitDt": "2028-01-31 00:00",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "박현민",
+        "officerTel": "070-4056-7986",
+        "officerEmail": "",
+        "referenceNo": "교통정책과-38387",
+        "linkedBidNoList": "",
+        "productName": "2027년 구미시 지능형교통체계(ITS) 유지관리 용역",
+        "productDetails": "[1^8111189901^정보시스템유지관리서비스]",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "일반용역"
+      },
+      "refNo": "교통정책과-38387",
+      "linkedBidNtceNoList": "",
+      "linkedPlanNo": "",
+      "matchedKeywords": [
+        "ITS"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01928843-000",
+      "bidNtceNo": "R26BK01928843",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "첨단반도체 소재부품 시험평가센터 건립(증축)공사(건설) 도급자 관급자재(PHC파일, 용접용밴드)",
+      "ntceInsttNm": "조달청 경남지방조달청",
+      "dminsttNm": "한국산업기술시험원",
+      "assignBudgetAmt": 209501860,
+      "bidNtceRegistDt": "2026-12-30 16:00",
+      "bidClseDt": "2027-01-08 14:00",
+      "deadlineBasis": "",
+      "searchKeyword": "건립",
+      "region": "전국",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01928843&bidPbancOrd=000",
+      "contractMethod": "제한경쟁 / 적격심사",
+      "contractMethods": [
+        "제한경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "제한경쟁",
+      "serviceType": "공고",
+      "businessType": "물품",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928843&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928843&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=01"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928843&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=01"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01928843&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "물품",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01928843&bidPbancOrd=000",
+        "contractMethodRaw": "제한경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "적격심사제-추정가격이 고시금액 미만인 물품 제조 또는 구매입찰",
+        "contractType": "제한경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2027-01-06 14:00",
+        "bidClseDt": "2027-01-08 14:00",
+        "openDt": "2027-01-08 15:00",
+        "registerDeadline": "2027-01-07 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "김수림",
+        "officerTel": "070-4056-6753",
+        "officerEmail": "",
+        "referenceNo": "",
+        "linkedBidNoList": "",
+        "productName": "콘크리트파일",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01930648-000",
+      "bidNtceNo": "R26BK01930648",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "청주시 공공임대형 지식산업센터 건립사업 전기감리용역 집행계획 및 사업수행능력평가서 제출안내 공고",
+      "ntceInsttNm": "충청북도 청주시",
+      "dminsttNm": "충청북도 청주시",
+      "assignBudgetAmt": 496300000,
+      "bidNtceRegistDt": "2026-12-30 15:54",
+      "bidClseDt": "2027-01-18 17:00",
+      "deadlineBasis": "개찰",
+      "searchKeyword": "건립",
+      "region": "충청",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930648&bidPbancOrd=000",
+      "contractMethod": "일반경쟁 / 적격심사",
+      "contractMethods": [
+        "일반경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "일반경쟁",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01930648&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01930648&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01930648&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01930648&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 5",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01930648&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=05"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930648&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930648&bidPbancOrd=000",
+        "contractMethodRaw": "일반경쟁",
+        "bidMethod": "직찰",
+        "awardMethod": "적격심사제-추정가격이 5억원 미만인 P.Q 대상 기술용역의 평가기준",
+        "contractType": "일반경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "2027-01-18 17:00",
+        "registerDeadline": "2027-01-18 17:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "김가람",
+        "officerTel": "043-201-1734",
+        "officerEmail": "",
+        "referenceNo": "청주시 공고 제2026-5450호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BF-R26BD00321223",
+      "bidNtceNo": "BF-R26BD00321223",
+      "bidNtceOrd": "",
+      "bidNtceNm": "경남 안전체험교육장 건립사업 설계용역",
+      "ntceInsttNm": "경남개발공사",
+      "dminsttNm": "경남개발공사",
+      "assignBudgetAmt": 805490000,
+      "bidNtceRegistDt": "2026-12-30 15:41",
+      "bidClseDt": "2027-01-04 23:59",
+      "searchKeyword": "건립",
+      "region": "경상",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=R26BD00321223",
+      "contractMethod": "사전규격",
+      "contractMethods": [
+        "사전규격"
+      ],
+      "contractMethodRaw": "",
+      "serviceType": "사전규격",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "규격문서 1",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00321223&fileType=BFDTL&fileSeq=1"
+        },
+        {
+          "label": "규격문서 2",
+          "url": "https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00321223&fileType=BFDTL&fileSeq=2"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "사전규격",
+        "businessType": "용역",
+        "originalPageUrl": "",
+        "contractMethodRaw": "",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "2027-01-04 23:59",
+        "deliveryLimitDt": "2027-12-02 00:00",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "안대현",
+        "officerTel": "055-269-8303",
+        "officerEmail": "",
+        "referenceNo": "00",
+        "linkedBidNoList": "",
+        "productName": "경남 안전체험교육장 건립사업 설계용역",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": "기술용역"
+      },
+      "refNo": "00",
+      "linkedBidNtceNoList": "",
+      "linkedPlanNo": "",
+      "matchedKeywords": [
+        "건립"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01930537-000",
+      "bidNtceNo": "R26BK01930537",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "2027년 이천시 청소년생활문화센터 행복 AI 스터디랩 운영 용역",
+      "ntceInsttNm": "경기도 이천시",
+      "dminsttNm": "경기도 이천시",
+      "assignBudgetAmt": 35000000,
+      "bidNtceRegistDt": "2026-12-30 15:15",
+      "bidClseDt": "2026-12-30 17:00",
+      "deadlineBasis": "",
+      "searchKeyword": "문화센터",
+      "region": "경기",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930537&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930537&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930537&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "전자시담",
+        "awardMethod": "수의시담-수의시담",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2026-12-30 16:00",
+        "bidClseDt": "2026-12-30 17:00",
+        "openDt": "2026-12-30 18:00",
+        "registerDeadline": "2026-12-30 15:30",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "이정원",
+        "officerTel": "031-644-2565",
+        "officerEmail": "",
+        "referenceNo": "청년아동과-5160",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "문화센터"
+      ]
+    },
+    {
+      "bidId": "PL-R26DD20988420",
+      "bidNtceNo": "PL-R26DD20988420",
+      "bidNtceOrd": "",
+      "bidNtceNm": "2027년 이천시 청소년생활문화센터 행복 AI 스터디랩 운영 용역",
+      "ntceInsttNm": "경기도 이천시",
+      "dminsttNm": "경기도 이천시",
+      "assignBudgetAmt": 35000000,
+      "bidNtceRegistDt": "2026-12-30 15:12",
+      "bidClseDt": "2026-12",
+      "searchKeyword": "문화센터",
+      "region": "경기",
+      "g2bUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20988420",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "발주계획",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "발주계획 상세 URL",
+          "url": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20988420"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "발주계획",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PRPA015_01/single/?oderPlanNo=R26DD20988420",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "",
+        "awardMethod": "",
+        "contractType": "수의계약",
+        "noticeKind": "",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "",
+        "registerDeadline": "",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "2026",
+        "orderMonth": "12",
+        "department": "청년아동과",
+        "officerName": "박예진",
+        "officerTel": "031-645-3694",
+        "officerEmail": "",
+        "referenceNo": "",
+        "linkedBidNoList": "R26BK01930537000",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "0",
+        "unit": "",
+        "orderAmount": 35000000,
+        "rawBusinessDivision": "일반용역"
+      },
+      "orderYear": "2026",
+      "orderMnth": "12",
+      "matchedKeywords": [
+        "문화센터"
+      ],
+      "stages": {
+        "bid": [
+          {
+            "no": "R26BK01930537",
+            "title": "2027년 이천시 청소년생활문화센터 행복 AI 스터디랩 운영 용역",
+            "date": "2026-12-30",
+            "closeDt": "2026-12-30 17:00",
+            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930537&bidPbancOrd=000",
+            "basis": "번호"
+          }
+        ]
+      }
+    },
     {
       "bidId": "BID-R26BK01924960-000",
       "bidNtceNo": "R26BK01924960",
@@ -5569,6 +6402,14 @@
       "stages": {
         "prespec": [
           {
+            "no": "R26BD00321223",
+            "title": "경남 안전체험교육장 건립사업 설계용역",
+            "date": "2026-12-30",
+            "closeDt": "2027-01-04 23:59",
+            "url": "https://www.g2b.go.kr/link/PRVA004_02/?bfSpecRegNo=R26BD00321223",
+            "basis": "이름"
+          },
+          {
             "no": "R26BD00320761",
             "title": "경남 안전체험교육장 건립사업 설계용역",
             "date": "2026-12-29",
@@ -7280,86 +8121,6 @@
       },
       "matchedKeywords": [
         "건립"
-      ]
-    },
-    {
-      "bidId": "BID-R26BK01926166-003",
-      "bidNtceNo": "R26BK01926166",
-      "bidNtceOrd": "003",
-      "bidNtceNm": "[긴급]혜원여자고등학교 본관 및 체육관 냉난방 구매 및 설치",
-      "ntceInsttNm": "서울특별시교육청 혜원여자고등학교",
-      "dminsttNm": "서울특별시교육청 혜원여자고등학교",
-      "assignBudgetAmt": 361579000,
-      "bidNtceRegistDt": "2026-12-29 11:37",
-      "bidClseDt": "2027-01-05 12:00",
-      "deadlineBasis": "",
-      "searchKeyword": "체육관",
-      "region": "서울",
-      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926166&bidPbancOrd=003",
-      "contractMethod": "제한경쟁 / 적격심사",
-      "contractMethods": [
-        "제한경쟁",
-        "적격심사"
-      ],
-      "contractMethodRaw": "제한경쟁",
-      "serviceType": "공고",
-      "businessType": "물품",
-      "documentUrls": [
-        {
-          "label": "공고규격서 1",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01926166&bidPbancOrd=003&fileType=&fileSeq=1&prcmBsneSeCd=01"
-        },
-        {
-          "label": "공고규격서 2",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01926166&bidPbancOrd=003&fileType=&fileSeq=2&prcmBsneSeCd=01"
-        },
-        {
-          "label": "공고규격서 3",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01926166&bidPbancOrd=003&fileType=&fileSeq=3&prcmBsneSeCd=01"
-        },
-        {
-          "label": "공고규격서 4",
-          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01926166&bidPbancOrd=003&fileType=&fileSeq=4&prcmBsneSeCd=01"
-        },
-        {
-          "label": "상세 URL",
-          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926166&bidPbancOrd=003"
-        }
-      ],
-      "detailInfo": {
-        "serviceType": "공고",
-        "businessType": "물품",
-        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926166&bidPbancOrd=003",
-        "contractMethodRaw": "제한경쟁",
-        "bidMethod": "전자입찰",
-        "awardMethod": "적격심사제-추정가격이 10억원 미만 고시금액 이상인 물품의 평가기준(물품구매)",
-        "contractType": "제한경쟁",
-        "noticeKind": "변경공고",
-        "restrictionRegion": "",
-        "bidBeginDt": "2026-12-29 12:00",
-        "bidClseDt": "2027-01-05 12:00",
-        "openDt": "2027-01-05 13:00",
-        "registerDeadline": "2027-01-04 18:00",
-        "opinionCloseDt": "",
-        "deliveryLimitDt": "",
-        "orderYear": "",
-        "orderMonth": "",
-        "department": "",
-        "officerName": "손동오",
-        "officerTel": "02-6491-7903",
-        "officerEmail": "",
-        "referenceNo": "2168200732",
-        "linkedBidNoList": "",
-        "productName": "전기히트펌프",
-        "productDetails": "",
-        "purpose": "",
-        "quantity": "",
-        "unit": "",
-        "orderAmount": 0,
-        "rawBusinessDivision": ""
-      },
-      "matchedKeywords": [
-        "체육관"
       ]
     },
     {
@@ -27062,9 +27823,9 @@
           {
             "no": "R26BK01926166",
             "title": "[긴급]혜원여자고등학교 본관 및 체육관 냉난방 구매 및 설치",
-            "date": "2026-12-29",
-            "closeDt": "2027-01-05 12:00",
-            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926166&bidPbancOrd=003",
+            "date": "2026-12-30",
+            "closeDt": "2027-01-06 10:00",
+            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926166&bidPbancOrd=004",
             "basis": "번호"
           }
         ]
@@ -38566,7 +39327,19 @@
       "linkedPlanNo": "",
       "matchedKeywords": [
         "건립"
-      ]
+      ],
+      "stages": {
+        "bid": [
+          {
+            "no": "R26BK01928843",
+            "title": "첨단반도체 소재부품 시험평가센터 건립(증축)공사(건설) 도급자 관급자재(PHC파일, 용접용밴드)",
+            "date": "2026-12-30",
+            "closeDt": "2027-01-08 14:00",
+            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01928843&bidPbancOrd=000",
+            "basis": "이름"
+          }
+        ]
+      }
     },
     {
       "bidId": "BF-R26BD00318299",
