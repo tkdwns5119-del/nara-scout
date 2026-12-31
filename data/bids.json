@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-30T22:12:32.531Z",
+  "generatedAt": "2026-12-31T00:06:04.871Z",
   "timezone": "Asia/Seoul",
-  "fetchMode": "full",
-  "fetchDays": 30,
+  "fetchMode": "incremental",
+  "fetchDays": 3,
   "lastFullRefreshAt": "2026-12-30T22:12:32.531Z",
   "lastCompleteBidRefreshAt": "2026-12-30T22:12:32.531Z",
   "bidChunkDays": 7,
@@ -11,7 +11,7 @@
     "months": 1
   },
   "newestByService": {
-    "공고": "2026-12-30",
+    "공고": "2026-12-31",
     "사전규격": "2026-12-30",
     "발주계획": "2026-12-31"
   },
@@ -21,9 +21,9 @@
   "archiveMonthCount": 5,
   "rangeBegin": "202612020000",
   "rangeEnd": "202612312359",
-  "totalCount": 2635,
-  "rawCount": 3181,
-  "successCalls": 816,
+  "totalCount": 2637,
+  "rawCount": 177,
+  "successCalls": 172,
   "failedCalls": 0,
   "requestDelayMs": 500,
   "maxPagesPerQuery": 5,
@@ -41,7 +41,7 @@
     "note": "Triggered by an external scheduler via workflow_dispatch; GitHub cron is a backup that can start hours late."
   },
   "serviceStats": {
-    "공고": 1326,
+    "공고": 1328,
     "사전규격": 431,
     "발주계획": 878
   },
@@ -52,13 +52,176 @@
     "버스정보(BIT/BIS) 계열": 70,
     "품번 지정 품목": 42,
     "전광판 외 간접 사업/문화시설": 461,
-    "전광판 외 간접 사업/건립": 795,
+    "전광판 외 간접 사업/건립": 797,
     "전광판 외 간접 사업/리모델링": 252,
     "전광판 외 간접 사업/체육시설": 544
   },
   "errors": [],
   "warnings": [],
   "bids": [
+    {
+      "bidId": "BID-R26BK01930048-000",
+      "bidNtceNo": "R26BK01930048",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "원주 가정형 Wee센터 이전 신축 설계용역",
+      "ntceInsttNm": "강원특별자치도교육청",
+      "dminsttNm": "강원특별자치도교육청",
+      "assignBudgetAmt": 401168000,
+      "bidNtceRegistDt": "2026-12-31 08:44",
+      "bidClseDt": "2027-01-27 16:00",
+      "deadlineBasis": "개찰",
+      "searchKeyword": "신축",
+      "region": "강원",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930048&bidPbancOrd=000",
+      "contractMethod": "수의계약",
+      "contractMethods": [
+        "수의계약"
+      ],
+      "contractMethodRaw": "수의계약",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01930048&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01930048&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01930048&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01930048&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 5",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01930048&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=05"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930048&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930048&bidPbancOrd=000",
+        "contractMethodRaw": "수의계약",
+        "bidMethod": "직찰",
+        "awardMethod": "설계공모-제안설계공모",
+        "contractType": "수의계약",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "",
+        "bidClseDt": "",
+        "openDt": "2027-01-27 16:00",
+        "registerDeadline": "",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "이명준",
+        "officerTel": "033-258-5465",
+        "officerEmail": "",
+        "referenceNo": "강원특별자치도교육청 공고(계약) 제2026-162호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "신축"
+      ]
+    },
+    {
+      "bidId": "BID-R26BK01931365-000",
+      "bidNtceNo": "R26BK01931365",
+      "bidNtceOrd": "000",
+      "bidNtceNm": "장록습지 습지생태관 건립사업 감독권한대행 등 건설사업관리용역(PQ 후 가격입찰)",
+      "ntceInsttNm": "전남광주통합특별시 광주청사",
+      "dminsttNm": "전남광주통합특별시 광주청사",
+      "assignBudgetAmt": 1919401000,
+      "bidNtceRegistDt": "2026-12-31 08:21",
+      "bidClseDt": "2027-01-06 12:00",
+      "deadlineBasis": "",
+      "searchKeyword": "건립",
+      "region": "광주",
+      "g2bUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01931365&bidPbancOrd=000",
+      "contractMethod": "일반경쟁 / 적격심사",
+      "contractMethods": [
+        "일반경쟁",
+        "적격심사"
+      ],
+      "contractMethodRaw": "일반경쟁",
+      "serviceType": "공고",
+      "businessType": "용역",
+      "documentUrls": [
+        {
+          "label": "공고규격서 1",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01931365&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 2",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01931365&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 3",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01931365&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=05"
+        },
+        {
+          "label": "공고규격서 4",
+          "url": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01931365&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=05"
+        },
+        {
+          "label": "상세 URL",
+          "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01931365&bidPbancOrd=000"
+        }
+      ],
+      "detailInfo": {
+        "serviceType": "공고",
+        "businessType": "용역",
+        "originalPageUrl": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01931365&bidPbancOrd=000",
+        "contractMethodRaw": "일반경쟁",
+        "bidMethod": "전자입찰",
+        "awardMethod": "적격심사제-추정가격이 10억원 이상인 P.Q대상 기술용역의 평가기준",
+        "contractType": "일반경쟁",
+        "noticeKind": "등록공고",
+        "restrictionRegion": "",
+        "bidBeginDt": "2027-01-04 09:00",
+        "bidClseDt": "2027-01-06 12:00",
+        "openDt": "2027-01-06 15:00",
+        "registerDeadline": "2027-01-05 18:00",
+        "opinionCloseDt": "",
+        "deliveryLimitDt": "",
+        "orderYear": "",
+        "orderMonth": "",
+        "department": "",
+        "officerName": "권아람",
+        "officerTel": "062-613-3126",
+        "officerEmail": "",
+        "referenceNo": "전남광주통합특별시(광주) 공고 제2026 – 193호",
+        "linkedBidNoList": "",
+        "productName": "",
+        "productDetails": "",
+        "purpose": "",
+        "quantity": "",
+        "unit": "",
+        "orderAmount": 0,
+        "rawBusinessDivision": ""
+      },
+      "matchedKeywords": [
+        "건립"
+      ]
+    },
     {
       "bidId": "PL-R26DD20989359",
       "bidNtceNo": "PL-R26DD20989359",
@@ -4231,7 +4394,7 @@
         "officerTel": "033-259-0829",
         "officerEmail": "",
         "referenceNo": "",
-        "linkedBidNoList": "",
+        "linkedBidNoList": "R26BK01930048000",
         "productName": "",
         "productDetails": "",
         "purpose": "",
@@ -4244,7 +4407,19 @@
       "orderMnth": "12",
       "matchedKeywords": [
         "신축"
-      ]
+      ],
+      "stages": {
+        "bid": [
+          {
+            "no": "R26BK01930048",
+            "title": "원주 가정형 Wee센터 이전 신축 설계용역",
+            "date": "2026-12-31",
+            "closeDt": "2027-01-27 16:00",
+            "url": "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01930048&bidPbancOrd=000",
+            "basis": "번호"
+          }
+        ]
+      }
     },
     {
       "bidId": "BID-R26BK01928792-000",
